@@ -1,0 +1,13 @@
+/* Heading → subheading 5px → text button 15px → content 30px (measured at 1440) */
+.header {
+  margin-bottom: 30px;
+  text-align: center;
+  padding-inline: var(--page-inset);
+}
+.sub { margin-top: 12px; font-size: 17px; line-height: 27.2px; }
+.link { margin-top: 15px; line-height: 0; }
+.sub + .link { margin-top: 27px; }
+@media (max-width: 767px) {
+  .header { margin-bottom: 20px; }
+  .sub { font-size: 15px; line-height: 24px; }
+}

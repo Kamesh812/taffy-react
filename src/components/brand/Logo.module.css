@@ -1,0 +1,26 @@
+/* Logo box measured on the reference: 138×46 (desktop/tablet), 123×41 (mobile) */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-brand-pink, #ff8ac9);
+  white-space: nowrap;
+}
+
+.image {
+  display: block;
+  height: 46px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .wordmark { height: 41px; font-size: 22px; }
+  .image { height: 41px; }
+}

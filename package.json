@@ -1,0 +1,35 @@
+{
+  "name": "kidswear-react",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "assets:fetch": "node scripts/fetch-assets.mjs",
+    "assets:placeholders": "node scripts/make-placeholders.mjs",
+    "assets:doc": "node scripts/gen-images-md.mjs",
+    "test:layout": "node tests/home-layout.mjs",
+    "test:home": "node tests/home-interactions.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/syne": "^5.3.1",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.0"
+  }
+}

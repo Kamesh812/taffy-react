@@ -1,0 +1,52 @@
+/* Design tokens measured from the reference (see docs/DESIGN-SPEC.md §1). Change values here only. */
+:root {
+  /* Colour */
+  --color-body: #151515;
+  --color-body-rgb: 21, 21, 21;
+  --bg-body: #ffffff;
+  --bg-body-darken: #f7f7f7;
+  --color-border: #e2e2e2;
+  --color-form-border: #dedede;
+  --color-brand-pink: #ff8ac9;
+  --color-star: #fd52e3;
+  --color-instock: #279a4b;
+  --announcement-bg: #0a0909;
+  --announcement-text: #ffffff;
+  --footer-text: #0b0b0b;
+  --badge-sold-out: #939393;
+
+  /* Type */
+  --font-body: 'Syne', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --font-display: 'Anton', 'Poppins', sans-serif; /* used only for text set over the hero video */
+
+  /* Shape and shadow */
+  --button-radius: 10px;
+  --badge-radius: 13px;
+  --shadow-control: 0 2px 10px rgba(0, 0, 0, 0.15);
+  --shadow-heart: 0 1px 5px rgba(0, 0, 0, 0.086);
+
+  /* Motion: the reference's single easing curve */
+  --ease: cubic-bezier(0.104, 0.204, 0.492, 1);
+  --dur: 0.25s;
+
+  /* Layout */
+  --page-inset: 50px;
+  --gutter: 30px;
+  --section-spacing: 90px;
+  --header-height: 89px;
+  --announcement-height: 45px;
+}
+
+@media (max-width: 1067px) {
+  :root { --header-height: 87px; }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-inset: 15px;
+    --gutter: 8px;
+    --section-spacing: 50px;
+    --header-height: 82px;
+  }
+}

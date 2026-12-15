@@ -1,0 +1,23 @@
+.band {
+  margin-top: 0; /* sits directly under the boys' tiles, as on the reference */
+  padding: 30px 0;
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+}
+.group { display: flex; }
+.group span {
+  padding-right: 60px;
+  font-size: 28px;
+  line-height: 44.8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

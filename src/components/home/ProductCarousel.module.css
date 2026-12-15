@@ -1,0 +1,45 @@
+.wrap {
+  position: relative;
+  container-type: inline-size;
+  --per-view: 2;
+}
+@media (min-width: 1068px) { .wrap { --per-view: 4; } }
+
+.track {
+  gap: var(--gutter);
+  padding-inline: var(--page-inset);
+  scroll-padding-inline: var(--page-inset);
+  scroll-behavior: smooth;
+}
+
+.slide {
+  width: calc((100cqw - 2 * var(--page-inset) - (var(--per-view) - 1) * var(--gutter)) / var(--per-view));
+}
+
+/* 48px white circles, vertically centred on the product images, hidden until the carousel is hovered */
+.arrow {
+  position: absolute;
+  top: calc((100cqw - 2 * var(--page-inset) - (var(--per-view) - 1) * var(--gutter)) / var(--per-view) * 0.75);
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-body);
+  box-shadow: var(--shadow-control);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.prev { left: 26px; }
+.next { right: 26px; }
+
+@media (min-width: 768px) {
+  .arrow { display: flex; }
+  .wrap:hover .arrow:not(:disabled),
+  .arrow:focus-visible { opacity: 1; }
+  .arrow:disabled { visibility: hidden; }
+}

@@ -1,0 +1,62 @@
+/* White footer, 65px vertical padding, 15/24 text in #0b0b0b.
+   ≥1068px: three columns at x≈50 / 727 / 953 (on 1440). Below: stacked; on mobile the link lists collapse. */
+.footer {
+  padding: 65px 0;
+  color: var(--footer-text);
+  font-size: 15px;
+  line-height: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 40px;
+}
+@media (min-width: 1068px) {
+  .grid { grid-template-columns: 51% 17% 1fr; }
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  list-style: none;
+}
+.title::-webkit-details-marker { display: none; }
+.chev { display: none; }
+
+.contact p + p { margin-top: 20px; }
+.contact p { max-width: 450px; }
+.u { text-decoration: underline; text-underline-offset: 3px; }
+
+.list li + li { margin-top: 5px; }
+.list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.bottom {
+  margin-top: 80px;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+/* Mobile: About / Help become tap-to-open lists */
+@media (max-width: 767px) {
+  .footer { padding: 50px 0; }
+  .grid { row-gap: 0; }
+  .contact { padding-bottom: 30px; }
+  .col { border-top: 1px solid var(--color-border); }
+  .col .title { margin: 0; padding: 15px 0; cursor: pointer; }
+  .chev { display: block; }
+  .col[open] .chev { transform: rotate(180deg); }
+  .col .list { padding-bottom: 20px; }
+  .bottom { margin-top: 40px; }
+}
+@media (min-width: 768px) {
+  .col .title { pointer-events: none; }
+}

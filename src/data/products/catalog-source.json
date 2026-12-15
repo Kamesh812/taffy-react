@@ -1,0 +1,45 @@
+{
+  "_note": "Product names, handles and prices from the three homepage carousels on thetaffy.in (14 Dec 2026). The brand prefix 'Taffykids' is removed. Images are NOT taken from the reference.",
+  "main-character-fits": [
+    ["Woven Sleeveless Textured Rose Applique Detail Bubble Dress - Purple", "woven-sleeveless-textured-rose-applique-detail-bubble-dress-purple", 1699, false],
+    ["Knit Sleeveless Statement Twisted Bow Detail Crop Top - Yellow", "knit-sleeveless-statement-twisted-bow-detail-crop-top-yellow", 999, false],
+    ["Knit Sleeveless Statement Rose Applique Detail A-Line Party Dress - Blue", "knit-sleeveless-statement-rose-applique-detail-a-line-party-dress-blue", 1499, false],
+    ["Knit Sleeveless Statement Bow Detail A-Line Dress - Red", "knit-sleeveless-statement-bow-detail-a-line-dress-red", 1899, false],
+    ["Woven Organza Sleeveless Rose Detail Party Top - Pink", "woven-organza-sleeveless-rose-detail-party-top-pink", 999, false],
+    ["Knit Sleeveless Statement Rose Applique Detail A-Line Party Dress - Pink", "knit-sleeveless-statement-rose-applique-detail-a-line-party-dress-pink", 1499, false],
+    ["Knit Full Sleeves Inner With Checkered Print Dungaree Dress - Multi", "knit-full-sleeves-inner-with-checkered-print-dungaree-dress-multi", 2199, false],
+    ["Knit Fur Sleeveless Halter Top With Solid Pants Set - Wine Purple", "knit-fur-sleeveless-halter-top-with-solid-pants-set-wine-purple", 1799, false],
+    ["Knit Sleeveless Statement Organza Bow Detail A-Line Dress - Black And White", "knit-sleeveless-statement-organza-bow-detail-a-line-dress-black-and-white", 1699, false],
+    ["Knit Sleeveless Shimmer Pattern Off-Shoulder Bow Detail Gathered Panels Dress - Black And Silver", "knit-sleeveless-shimmer-pattern-off-shoulder-bow-detail-gathered-panels-dress-black-and-silver", 1799, false],
+    ["Woven Organza Full Sleeves Twist Detail Shirt With Matching Inner And Sequin Skirt Set - Purple", "woven-organza-full-sleeves-twist-detail-shirt-with-matching-inner-and-sequin-skirt-set-purple", 2699, false],
+    ["Woven Tweed Full Sleeves Frill At Neck With Bow Detail Dress - Green And White", "woven-tweed-full-sleeves-frill-at-neck-with-bow-detail-dress-green-and-white", 2999, false]
+  ],
+  "too-cool-to-pay-more": [
+    ["Knitted Denim Pocket Detail Barrel Leg Full Length Pant - Grey", "knitted-denim-pocket-detail-barrel-leg-full-length-pant-grey", 1199, false],
+    ["Knit Sleeveless Holographic Asymmetric Layered Party Dress - Multi", "knit-sleeveless-holographic-asymmetric-layered-party-dress-multi", 1799, false],
+    ["Woven Sleeveless Embroidery Detail Top - White/Multi", "woven-sleeveless-embroidery-detail-top-white-multi", 1099, false],
+    ["Knit Sleeveless Back Tie Up Detail Singlet Top And Matching Shorts Set- Green And White", "knit-sleeveless-back-tie-up-detail-singlet-top-and-matching-shorts-set-green-and-white", 1399, false],
+    ["Knit Textured Sleeveless Bow Detail Top And Matching Shorts - Pink", "knit-textured-sleeveless-bow-detail-top-and-matching-shorts-pink", 1999, false],
+    ["Satin Woven Sleeveless Bow Detailed Singlet Party Crop Top-Red", "satin-woven-sleeveless-bow-detailed-singlet-party-crop-top-red", 899, false],
+    ["Woven Full Sleeves Wrap Around Lace Detail Top - Red", "woven-full-sleeves-wrap-around-lace-detail-top-red", 1299, false],
+    ["Knit Sleeveless Flower Detail Tank Top And Tape Detail Tiered Skirt - Blue & White", "knit-sleeveless-flower-detail-tank-top-and-tape-detail-tiered-skirt-blue-white", 1799, false],
+    ["Knit Sleeveless Keyhole Detail Crop Top And Matching Tulip Shorts Set - Purple & White", "knit-sleeveless-keyhole-detail-crop-top-and-matching-tulip-shorts-set-purple-white", 1299, false],
+    ["Knit Sleeveless Bow Detail Peplum Top- Purple", "knit-sleeveless-bow-detail-peplum-top-purple", 999, false],
+    ["Knit Sleeveless Side Cut Out Ruched Dress- Pink And White", "knit-sleeveless-side-cut-out-ruched-dress-pink-and-white", 1299, false],
+    ["Woven Sleeveless Solid Bow Detail Crop Top And Pant Set- Yellow", "woven-sleeveless-solid-bow-detail-crop-top-and-pant-set-yellow", 1999, false]
+  ],
+  "big-style-bigger-discounts": [
+    ["Asymmetric Neck Party Crop Top And Pleated Shorts Set-Black", "asymmetric-neck-party-crop-top-and-pleated-shorts-set-black", 1299, false],
+    ["Graphics Printed Sleeveless Crop Puffer Jacket-White/Multi", "graphics-printed-sleeveless-crop-puffer-jacket-white-multi", 1699, true],
+    ["Graffiti Theme Printed Full Sleeves Sweatshirt-Multi", "graffiti-theme-printed-full-sleeves-sweatshirt-multi", 699, false],
+    ["Solid Full Sleeves One Shoulder Crop Top And Leaf Printed Pant Set-Pink/Black", "solid-full-sleeves-one-shoulder-crop-top-and-leaf-printed-pant-set-pink-black", 1399, true],
+    ["Graphic Printed Full Sleeve Sweatshirt-Black", "graphic-printed-full-sleeve-sweatshirt-black", 1499, true],
+    ["Textured Full Sleeves Collared Jacket With Tie-Up Belt-Lilac", "textured-full-sleeves-collared-jacket-with-tie-up-belt-lilac", 1699, true],
+    ["Full Sleeves Bomber Jacket-Black/Pink", "full-sleeves-bomber-jacket-black-pink", 1199, true],
+    ["Floral Patch-Work Printed Full Sleeves Jacket With Matching Skirt And Solid Crop Top Set-Black/White", "floral-patch-work-printed-full-sleeves-jacket-with-matching-skirt-and-solid-crop-top-set-black-white", 1399, true],
+    ["Velvet Embossed Regnal Sleeves Sweatshirt- Blue", "velvet-embossed-regnal-sleeves-sweatshirt-blue", 845, false],
+    ["Sequin Embellished Printed Halter Neck Party Dress-Red Cream", "sequin-embellished-printed-halter-neck-party-dress-red-cream", 1099, true],
+    ["Shoulder Tie-Up Party Crop Top And Matching Calf Length Skirt Set-Silver", "shoulder-tie-up-party-crop-top-and-matching-calf-length-skirt-set-silver", 1299, true],
+    ["Text Printed Sweatshirt - Green", "text-printed-sweatshirt-green", 899, true]
+  ]
+}

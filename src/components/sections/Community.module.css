@@ -1,0 +1,82 @@
+.section {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 60% 1fr;
+  align-items: center;
+}
+@media (max-width: 767px) { .section { grid-template-columns: 1fr; } }
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #8c8c8c;
+  container-type: inline-size;
+}
+.media img { width: 100%; height: 100%; object-fit: cover; }
+/* Soft fade at the bottom so the overlaid words stay readable without covering the child */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+/* Artwork words: white kicker, large pink name, pink line (as on the reference image) */
+.art {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 6%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.kicker {
+  font-size: 3.6cqw;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.name {
+  margin-top: 0.2em;
+  font-family: var(--font-display);
+  font-size: min(14cqw, calc(84cqw / var(--name-chars, 9) * 2.2));
+  line-height: 1;
+  color: var(--color-brand-pink);
+  white-space: nowrap;
+}
+.artText {
+  margin-top: 0.6em;
+  font-size: 3cqw;
+  line-height: 1.3;
+  color: var(--color-brand-pink);
+}
+
+.copy {
+  padding: 40px 50px;
+  max-width: 470px;
+  justify-self: center;
+  text-align: center;
+  font-size: 15px;
+  line-height: 24px;
+}
+.heading {
+  margin-bottom: 15px;
+  font-family: var(--font-body);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 767px) {
+  .copy { padding: 40px 15px 50px; }
+  .heading { font-size: 26px; line-height: 34px; }
+}

@@ -1,0 +1,33 @@
+.bar {
+  height: var(--announcement-height);
+  background: var(--announcement-bg);
+  color: var(--announcement-text);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 20s linear infinite;
+}
+.bar:hover .track { animation-play-state: paused; }
+
+.group { display: flex; }
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 40px;
+  font-size: 13px;
+  line-height: 13px;
+  letter-spacing: 0.39px;
+  white-space: nowrap;
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

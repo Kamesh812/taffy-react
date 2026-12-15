@@ -1,0 +1,31 @@
+.section { margin-top: 20px; padding: 30px 0; background: #fff; }
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--gutter);
+  padding-inline: var(--page-inset);
+}
+
+.item { display: flex; align-items: flex-start; gap: 20px; padding-left: 27px; }
+.icon { flex: none; margin-top: 2px; }
+
+.title, .text { font-size: 15px; line-height: 24px; }
+.title { font-weight: 600; }
+
+@media (min-width: 768px) and (max-width: 1067px) {
+  .row { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+}
+
+@media (max-width: 767px) {
+  .row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-inset);
+    scrollbar-width: none;
+    column-gap: 15px;
+  }
+  .row::-webkit-scrollbar { display: none; }
+  .item { flex: 0 0 75%; padding-left: 0; scroll-snap-align: start; }
+}

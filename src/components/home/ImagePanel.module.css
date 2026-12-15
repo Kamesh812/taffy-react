@@ -1,0 +1,55 @@
+.section {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+}
+@media (max-width: 767px) {
+  .section { grid-template-columns: 1fr; margin-top: 4px; }
+  .empty { display: none; }
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #8c8c8c;
+}
+.media img { width: 100%; height: 100%; object-fit: cover; }
+/* Soft fade at the bottom so the overlaid words stay readable without covering the child */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+.text { z-index: 1; }
+
+.text {
+  position: absolute;
+  left: 9%;
+  right: 6%;
+  bottom: 7%;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 66px);
+  line-height: 1.08;
+}
+.kicker {
+  margin-top: 18px;
+  font-size: clamp(11px, 1vw, 15px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.kicker em { font-style: italic; }
