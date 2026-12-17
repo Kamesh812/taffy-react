@@ -198,6 +198,16 @@ Set `MEDIA=offline` to prove every slot falls back to its local file, or `MEDIA=
 paths to `index.html` (for example a rewrite rule on Netlify or Vercel). Otherwise links such as `/collections/girls`
 or `/products/<handle>` return 404 when opened directly.
 
+`vercel.json` only sanitises the Vercel build environment: it unsets `npm_config_cache_dir` and its upper-case/dash
+spellings (`NPM_CONFIG_CACHE_DIR`, `npm_config_cache-dir`, `NPM_CONFIG_CACHE-DIR`) before the install and build
+commands. Vercel's public documentation does not describe this variable, but build-environment dumps reported by Vercel
+users show its builders setting it to `/vercel/path0/.vercel/cache/pnpm` (their pnpm cache path); current npm treats it
+as the unknown config key `cache-dir` and warns twice per deployment (install and build). The commands mirror Vercel's
+defaults (`npm install --no-audit`, `npm run build`), so framework detection and the `dist` output are unchanged. This
+repo itself has no `.npmrc` and no `cache-dir` setting. If Vercel stops setting the variable, `vercel.json` can be
+deleted with no other change. Do not "fix" this with a project `.npmrc` `cache=` entry — npm still warns about the
+unknown env key.
+
 ## Media licences
 Photos and video come from Pexels and Unsplash under their free licences; each source is listed in `docs/IMAGES.md`.
 No images, video or logo from thetaffy.in are included.
