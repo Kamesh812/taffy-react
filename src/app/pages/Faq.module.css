@@ -1,0 +1,42 @@
+.page { padding-top: 20px; padding-bottom: 90px; }
+.head { max-width: 720px; margin: 30px auto 0; text-align: center; }
+.title { font-family: var(--font-heading); font-weight: 600; font-size: 40px; line-height: 48px; }
+.intro { margin-top: 10px; font-size: 16px; line-height: 26px; opacity: 0.82; }
+.link { text-decoration: underline; text-underline-offset: 3px; }
+
+.jump { margin-top: 26px; }
+.jump ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.jump a:hover { border-color: var(--color-body); background: var(--bg-body-darken); }
+
+.groups { max-width: 880px; margin: 38px auto 0; display: grid; gap: 38px; }
+.group { scroll-margin-top: calc(var(--header-height) + 20px); }
+.groupTitle { font-family: var(--font-heading); font-weight: 600; font-size: 25px; line-height: 32px; margin-bottom: 12px; }
+.items { border-top: 1px solid var(--color-border); }
+.list { margin-top: 8px; padding-left: 20px; list-style: disc; display: grid; gap: 4px; }
+
+.help { max-width: 880px; margin: 50px auto 0; padding: 24px 26px; border-radius: 12px; background: var(--bg-body-darken); }
+.help h2 { font-family: var(--font-heading); font-weight: 600; font-size: 21px; line-height: 28px; }
+.help p { margin-top: 4px; font-size: 15px; line-height: 24px; opacity: 0.82; }
+.help ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 14px; line-height: 22px; }
+.help a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .page { padding-bottom: 60px; }
+  .head { margin-top: 18px; }
+  .title { font-size: 28px; line-height: 36px; }
+  .intro { font-size: 15px; line-height: 24px; }
+  .groups { margin-top: 28px; gap: 30px; }
+  .groupTitle { font-size: 21px; line-height: 28px; }
+  .help { padding: 18px; }
+}

@@ -1,11 +1,9 @@
 // Homepage interaction checks. usage: node tests/home-interactions.mjs [baseURL]
-import { chromium } from '@playwright/test';
-import fs from 'node:fs';
-import { applyMediaMode, expectedError, MODE } from './media-mode.mjs';
+import { applyMediaMode, expectedError } from './media-mode.mjs';
+import { launchBrowser } from './launch.mjs';
 
 const BASE = process.argv[2] || 'http://localhost:4173';
-const exe = ['/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
-const browser = await chromium.launch(exe ? { executablePath: exe } : {});
+const browser = await launchBrowser();
 const results = [];
 const check = (name, ok, detail = '') => { results.push([ok, name, detail]); };
 

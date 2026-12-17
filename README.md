@@ -1,17 +1,70 @@
 # Kids wear storefront (React + Vite)
 
-A responsive kids' clothing storefront homepage built with React 19, React Router 7 and Vite 8.
+A responsive kids' clothing storefront built with React 19, React Router 7 and Vite 8.
 Its layout, section order, typography and spacing follow the thetaffy.in storefront, with its own placeholder brand
 (`src/config/brand.js`) and licensed replacement photos and video (Pexels and Unsplash).
+It covers the homepage and all shopping pages: collections, product details, cart, search, wishlist, checkout,
+demo login/account area and the information pages.
 
 Design reference: `docs/DESIGN-SPEC.md`. Plan: `docs/PLAN.md`. Image and video slots: `docs/IMAGES.md`.
 
 ## Features
-- Announcement bar, two-row desktop header with hover mega menus, mobile drawer and search overlay
-- Hero video, product carousels, category and collection tiles, banners, image panels, trust badges, reviews, community block, footer
-- Wishlist and cart counts saved in the browser (localStorage)
-- Responsive at desktop (≥1068px), tablet (768–1067px) and mobile (≤767px)
-- Every photo loads from the Pexels/Unsplash CDN at the slot's exact crop, with a local fallback in `public/`
+- **Homepage** (reference layout): announcement bar, two-row desktop header with hover mega menus, mobile drawer and
+  search overlay; hero video, product carousels, category and collection tiles, banners, image panels, trust badges,
+  reviews, community block and footer.
+- **Collections** (`/collections` and `/collections/:handle`): 52 demo products across categories, age groups, occasions
+  and trends; search-style "All" listing with load more, a filter drawer (stock, gender, age group, price), applied
+  filter chips, nine sort orders and a category strip.
+- **Product page**: 2×2 desktop gallery and swipeable mobile slider, Buy 2 Get 40% Off calculator, size picker with
+  sold-out sizes, quantity stepper, wishlist toggle, Buy It Now, accordions, share buttons, sample reviews, related
+  products carousel, "Seasons Must Haves" tiles and a sticky mobile add-to-cart bar.
+- **Cart**: slide-in cart drawer plus full cart page; quantity updates, line removal, the Buy 2 Get 40% Off discount
+  and "add one more" nudges; collection tabs and recently viewed products. Cart and wishlist persist in localStorage.
+- **Search** (`/search?q=`): live header overlay plus a full search results page with popular suggestions, the same
+  filter drawer and sorting, load more, and empty/idle states.
+- **Wishlist**: saved products grid, add-all-to-bag, empty state; heart on every product card.
+- **Demo account**: login (with a one-click demo account), register, forgot password, overview, order history, order
+  detail, saved addresses (add / remove / set default) behind a route guard.
+- **Demo checkout**: validated contact and delivery form, prepaid or Cash on Delivery (+₹100), order summary, and a
+  confirmation screen that clearly states nothing was paid or shipped. Demo orders are saved to localStorage and can
+  be viewed again at `/order/:id` or under My Account.
+- **Information pages**: About Us, Contact (validated form), FAQ (grouped accordions), shipping / return / privacy /
+  terms policies (table of contents), size guide (girls / boys tabs), sitemap, blogs placeholder and the return portal
+  (validated demo request). A custom 404 page handles unknown URLs.
+- **Responsive** at desktop (≥1068px), tablet (768–1067px) and mobile (≤767px); 2 / 3 / 4-column product grids.
+- Every photo loads from the Pexels/Unsplash CDN at the slot's exact crop, with a local fallback in `public/`.
+
+## Pages and routes
+| Route | Page |
+|---|---|
+| `/` | Homepage (unchanged reference layout) |
+| `/collections`, `/collections/:handle` | Collections index and collection listing |
+| `/products/:handle` | Product details |
+| `/search?q=...` | Search results |
+| `/cart`, `/wishlist` | Cart page and wishlist |
+| `/checkout`, `/order/:id` | Demo checkout and read-only order confirmation |
+| `/account/login`, `/account/register`, `/account/forgot` | Demo authentication |
+| `/account`, `/account/orders`, `/account/orders/:id`, `/account/addresses` | Demo account (requires login) |
+| `/pages/about-us`, `/pages/contact`, `/pages/faq`, `/pages/size-guide`, `/pages/sitemap`, `/pages/blogs`, `/pages/return` | Information pages |
+| `/pages/shipping-policy`, `/pages/return-and-exchange-policy`, `/pages/privacy-policy`, `/pages/terms-and-conditions` | Policies |
+| anything else | Custom 404 page |
+
+Aliases are kept for reference URLs: `/pages/about`, `/pages/frequently-asked-questions`,
+`/pages/terms-and-conditions-page`.
+
+## Demo credentials and browser storage
+Everything user-specific is a front-end demonstration stored in this browser only.
+
+| Item | Value |
+|---|---|
+| Demo account | `demo@yourbrand.example` / `demo1234` (or press **Use demo account** on the login page) |
+| Cart / recently viewed | `kidswear.cart.v1`, `kidswear.recent.v1` |
+| Wishlist | `kidswear.wishlist.v1` |
+| Demo accounts / session | `kidswear.accounts.v1`, `kidswear.session.v1` |
+| Demo orders / addresses | `kidswear.orders.v1`, `kidswear.addresses.v1` |
+
+The **Buy 2 Get 40% Off** rule is a working front-end promotion: units in the cart are paired (most expensive first)
+and the cheaper unit in each pair gets 40% off (`src/lib/cart.js`).
 
 ## Requirements
 - **Node.js 20.19+ or 22.12+** (required by Vite 8) and npm
@@ -45,8 +98,9 @@ npm run dev        # http://localhost:5173
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the build at http://localhost:4173 |
 | `npm run lint` | Lint with oxlint |
-| `npm run test:layout` | Playwright layout check at 1440 / 1024 / 768 / 375 (needs `npm run preview` running) |
-| `npm run test:home` | Playwright interaction checks (needs `npm run preview` running) |
+| `npm run test:layout` | Homepage layout check at 1440 / 1024 / 768 / 375 (needs `npm run preview` running) |
+| `npm run test:home` | Homepage interaction checks (needs `npm run preview` running) |
+| `npm run test:inner` | Inner-page crawl (375 / 430 / 768 / 1024 / 1440) and shopping interaction checks (needs `npm run preview` running) |
 | `npm run assets:fetch` | Save the licensed Pexels photos locally (needs `PEXELS_API_KEY`, see `.env.example`) |
 | `npm run assets:placeholders` | Regenerate the local placeholder images from the manifest |
 | `npm run assets:doc` | Regenerate `docs/IMAGES.md` |
@@ -60,11 +114,14 @@ No environment variables are needed to run or build the site.
 | Every image and video path | `src/data/media/images.js` (mirrors `scripts/assets.manifest.json`) |
 | Licensed CDN photos and the hero video | `src/data/media/media.js` |
 | Homepage wording and section content | `src/data/content/home.js` |
+| Info pages: about, FAQ, policies, size guide, blogs, return reasons | `src/data/content/info.js` |
 | Menu tree | `src/data/navigation/navigation.js` |
-| Demo products | `src/data/products/products.js` (names and prices from `src/data/products/catalog-source.json`) |
-| Sample reviews (demo only) | `src/data/testimonials/reviews.js` |
-| Price format, URL slugs | `src/utils/format.js`, `src/utils/slug.js` |
-| Colours, fonts, spacing | `src/styles/tokens.css` |
+| Demo products | `src/data/products/products.js` (36 reference-derived products from `catalog-source.json`, plus 16 invented demo products in `catalog-extra.json`) |
+| Collections, tiles and category strips | `src/data/products/collections.js` |
+| Sample reviews (demo only) | `src/data/testimonials/product-reviews.js`, `reviews.js` |
+| Price and date format, URL slugs | `src/utils/format.js`, `src/utils/slug.js` |
+| Cart, filtering/sorting, validation, redirect helpers | `src/lib/cart.js`, `src/lib/shop.js`, `src/lib/validate.js`, `src/lib/redirect.js` |
+| Colours, fonts, spacing | `src/styles/tokens.css` (shared form styles in `src/styles/forms.module.css`) |
 
 ## Folder structure
 ```
@@ -81,21 +138,41 @@ public/
   videos/hero/            hero.mp4 (local fallback)
 scripts/                  asset manifest, placeholder/fetch scripts, IMAGES.md generator
 src/
-  app/                    main.jsx (entry), App.jsx (routes), layout/SiteLayout.jsx, pages/
+  app/                    main.jsx (entry), App.jsx (routes), RequireAuth.jsx, layout/SiteLayout.jsx
+    pages/                Home + collection, product, cart, search, wishlist, checkout, auth,
+                          account, info pages, 404 (each with a CSS module where needed)
   components/
     layout/               announcement bar, header, mobile drawer, search, footer
     sections/             homepage sections (hero, carousels, tiles, banners, reviews…)
-    ui/                   logo, section header, product card
+    shop/                 ProductGrid, CartDrawer, ShopFilters, ShopToolbar, CategoryStrip, ProductReviews
+    account/              AccountNav
+    ui/                   Button, Breadcrumbs, Accordion, QuantityInput, SideDrawer, ProductCard,
+                          SectionHeader, Logo
     media/                Img (CDN photo with local fallback)
   config/                 brand.js
-  context/                cart and wishlist state
+  context/                CartContext, WishlistContext, AccountContext (localStorage demo state)
   data/                   content/, media/, navigation/, products/, testimonials/
-  hooks/                  useLockBody
-  lib/                    persisted (safe localStorage)
-  styles/                 tokens.css, global.css
+  hooks/                  useLockBody, usePageTitle
+  lib/                    cart, shop, validate, redirect, persisted (safe localStorage)
+  styles/                 tokens.css, global.css, forms.module.css
   utils/                  format, slug
-tests/                    Playwright layout and interaction checks
+tests/                    Playwright layout, homepage and inner-page checks (+ launch.mjs helper)
 ```
+
+## Demo-only (needs a backend)
+This is a front-end demonstration. The following are simulated in the browser with localStorage and are clearly
+labelled as demos in the UI:
+
+- **Authentication**: accounts, sessions and the weak password hash are not secure; there is no server, email
+  verification or password reset email.
+- **Checkout & payment**: no payment details are collected or charged, no payment gateway is connected, and no order
+  is sent anywhere or shipped. Cash on Delivery only adds the ₹100 demo shipping fee.
+- **Orders & addresses**: saved in this browser only; they do not sync across devices.
+- **Contact form, return portal and newsletter**: validate input and show a demo confirmation; nothing is sent.
+- **Stock, prices, reviews and blogs**: come from static demo data, not a live catalogue or CMS.
+
+A real backend would replace `AccountContext`, `CartContext` persistence (or keep the cart local), the checkout
+submit handler and the contact/return handlers with API calls — the page and validation logic can stay as is.
 
 ## Images and video
 - **Live media:** every slot shows a licensed Pexels or Unsplash photo, and the hero shows a Pexels video. They're served straight from those CDNs, cropped to each slot. The list is in `src/data/media/media.js`, and every source is linked in `docs/IMAGES.md`.
@@ -106,22 +183,20 @@ tests/                    Playwright layout and interaction checks
 ## Tests (Playwright + Chrome)
 With `npm run preview` running:
 ```bash
-npm run test:layout   # 1440 / 1024 / 768 / 375: sizes, overflow, broken images, console errors, screenshots
-npm run test:home     # dropdowns, drawer, search, carousels, wishlist persistence, footer
+npm run test:layout   # homepage: 1440 / 1024 / 768 / 375 sizes, overflow, broken images, console errors, screenshots
+npm run test:home     # homepage: dropdowns, drawer, search, carousels, wishlist persistence, footer
+npm run test:inner    # inner pages at 375 / 430 / 768 / 1024 / 1440 + filters, sorting, PDP, cart,
+                      # wishlist, search, demo auth/account/checkout, contact, returns, policies, 404
 ```
-These also check alt text, image sizes (no layout shift), lazy loading and the hero video's attributes.
+The layout and interaction checks also verify alt text, image sizes (no layout shift), lazy loading and the hero
+video's attributes. `tests/launch.mjs` uses the bundled Playwright Chromium, then system Chrome/Chromium, then the
+installed Chrome channel. If none is available, run `npx playwright install chromium` once.
 Set `MEDIA=offline` to prove every slot falls back to its local file, or `MEDIA=mock` on a machine without internet.
-If Playwright can't find Chrome, run `npx playwright install chromium` once.
 
 ## Deployment
 `npm run build` produces a static site in `dist/`. The app uses browser routing, so on a static host send unknown
 paths to `index.html` (for example a rewrite rule on Netlify or Vercel). Otherwise links such as `/collections/girls`
-return 404 when opened directly.
-
-## Demo-only (needs a backend)
-Login, checkout and payment, orders, returns portal, review submission and live stock are not real.
-Cart and wishlist are saved in the browser (localStorage) only.
-Inner pages (collections, product pages, cart page) show a "coming soon" page until they are built.
+or `/products/<handle>` return 404 when opened directly.
 
 ## Media licences
 Photos and video come from Pexels and Unsplash under their free licences; each source is listed in `docs/IMAGES.md`.

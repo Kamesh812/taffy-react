@@ -5,6 +5,7 @@ import '../styles/global.css';
 import App from './App.jsx';
 import { CartProvider } from '../context/CartContext.jsx';
 import { WishlistProvider } from '../context/WishlistContext.jsx';
+import { AccountProvider } from '../context/AccountContext.jsx';
 import brand from '../config/brand.js';
 
 document.title = `${brand.tagline} – ${brand.name}`;
@@ -14,7 +15,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <WishlistProvider>
         <CartProvider>
-          <App />
+          <AccountProvider>
+            <App />
+          </AccountProvider>
         </CartProvider>
       </WishlistProvider>
     </BrowserRouter>

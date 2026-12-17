@@ -1,0 +1,165 @@
+{
+  "_note": "DEMO EXTRA PRODUCTS. The reference's three homepage carousels only cover girls' occasion wear, so these extra demo items (invented names and prices) give the Boys, Jumpsuits, Nightwear, Lounge and Ethnic collections something to show. Photos reuse the licensed category/collection slots already listed in src/data/media/media.js — never the reference's images.",
+  "items": [
+    {
+      "title": "Girls Sleeveless Wide-Leg Jumpsuit - Blue",
+      "handle": "girls-sleeveless-wide-leg-jumpsuit-blue",
+      "price": 1299,
+      "image": "/images/categories/girls/jumpsuits.jpg",
+      "category": "jumpsuits",
+      "gender": "girls",
+      "collections": ["jumpsuits", "lounge-wear"],
+      "occasions": ["casual-wear", "playdate"]
+    },
+    {
+      "title": "Girls Belted Utility Jumpsuit - Khaki",
+      "handle": "girls-belted-utility-jumpsuit-khaki",
+      "price": 1399,
+      "image": "/images/categories/girls/jumpsuits.jpg",
+      "category": "jumpsuits",
+      "gender": "girls",
+      "collections": ["jumpsuits", "street-wear"],
+      "occasions": ["casual-wear", "stand-out"]
+    },
+    {
+      "title": "Girls Cotton Printed Night Suit Set - Pink",
+      "handle": "girls-cotton-printed-night-suit-set-pink",
+      "price": 899,
+      "image": "/images/categories/girls/whole-look.jpg",
+      "category": "nightwear",
+      "gender": "girls",
+      "collections": ["nightwear", "lounge-wear"],
+      "occasions": ["casual-wear"]
+    },
+    {
+      "title": "Girls Soft Jersey Night Dress - White",
+      "handle": "girls-soft-jersey-night-dress-white",
+      "price": 799,
+      "image": "/images/categories/girls/tops.jpg",
+      "category": "nightwear",
+      "gender": "girls",
+      "collections": ["nightwear"],
+      "occasions": ["casual-wear"]
+    },
+    {
+      "title": "Girls Ribbed Lounge Co-ord Set - Grey",
+      "handle": "girls-ribbed-lounge-co-ord-set-grey",
+      "price": 999,
+      "image": "/images/categories/girls/bottoms.jpg",
+      "category": "lounge-wear",
+      "gender": "girls",
+      "collections": ["lounge-wear", "sets-suits"],
+      "occasions": ["casual-wear", "playdate"]
+    },
+    {
+      "title": "Girls Floral Printed Ethnic Kurta Set - Yellow",
+      "handle": "girls-floral-printed-ethnic-kurta-set-yellow",
+      "price": 1499,
+      "image": "/images/collections/trends/floral-fantasy.jpg",
+      "category": "ethnic-wear",
+      "gender": "girls",
+      "collections": ["ethnic-wear", "sets-suits", "fusion"],
+      "occasions": ["holiday", "birthday"]
+    },
+    {
+      "title": "Girls Festive Lehenga Choli Set - Pink",
+      "handle": "girls-festive-lehenga-choli-set-pink",
+      "price": 2499,
+      "image": "/images/collections/occasions/birthday-look.jpg",
+      "category": "ethnic-wear",
+      "gender": "girls",
+      "collections": ["ethnic-wear", "fusion"],
+      "occasions": ["birthday", "holiday"]
+    },
+    {
+      "title": "Girls Sequin Party Dress - Rose Gold",
+      "handle": "girls-sequin-party-dress-rose-gold",
+      "price": 1599,
+      "image": "/images/collections/trends/sparkle-and-shine.jpg",
+      "category": "dresses",
+      "gender": "girls",
+      "collections": ["dresses"],
+      "occasions": ["birthday"]
+    },
+    {
+      "title": "Boys Cotton Check Shirt - Blue",
+      "handle": "boys-cotton-check-shirt-blue",
+      "price": 999,
+      "image": "/images/categories/boys/shirts.jpg",
+      "category": "shirts",
+      "gender": "boys",
+      "collections": ["boys-shirts"],
+      "occasions": ["casual-wear", "playdate"]
+    },
+    {
+      "title": "Boys Printed Casual Shirt - White",
+      "handle": "boys-printed-casual-shirt-white",
+      "price": 1099,
+      "image": "/images/categories/boys/shirts.jpg",
+      "category": "shirts",
+      "gender": "boys",
+      "collections": ["boys-shirts", "fusion"],
+      "occasions": ["casual-wear", "holiday"]
+    },
+    {
+      "title": "Boys Relaxed Chino Trousers - Beige",
+      "handle": "boys-relaxed-chino-trousers-beige",
+      "price": 1199,
+      "image": "/images/categories/boys/trouser.jpg",
+      "category": "trousers",
+      "gender": "boys",
+      "collections": ["boys-trousers"],
+      "occasions": ["casual-wear", "playdate"]
+    },
+    {
+      "title": "Boys Cargo Pocket Trousers - Olive",
+      "handle": "boys-cargo-pocket-trousers-olive",
+      "price": 1299,
+      "image": "/images/categories/boys/trouser.jpg",
+      "category": "trousers",
+      "gender": "boys",
+      "collections": ["boys-trousers", "cargos", "street-wear"],
+      "occasions": ["casual-wear", "stand-out"]
+    },
+    {
+      "title": "Boys Padded Bomber Jacket - Navy",
+      "handle": "boys-padded-bomber-jacket-navy",
+      "price": 1899,
+      "image": "/images/categories/boys/outer-jacket.jpg",
+      "category": "outer-jackets",
+      "gender": "boys",
+      "collections": ["boys-outer-jackets", "winterwear", "oversize-look"],
+      "occasions": ["holiday", "stand-out"]
+    },
+    {
+      "title": "Boys Hooded Windcheater Jacket - Black",
+      "handle": "boys-hooded-windcheater-jacket-black",
+      "price": 1699,
+      "image": "/images/categories/boys/outer-jacket.jpg",
+      "category": "outer-jackets",
+      "gender": "boys",
+      "collections": ["boys-outer-jackets", "winterwear"],
+      "occasions": ["holiday", "casual-wear"]
+    },
+    {
+      "title": "Boys Cord Embroidered Co-ord Set - Rust",
+      "handle": "boys-cord-embroidered-co-ord-set-rust",
+      "price": 1599,
+      "image": "/images/categories/boys/cord-sets.jpg",
+      "category": "cord-sets",
+      "gender": "boys",
+      "collections": ["boys-cord-sets", "sets-suits", "cord-sets"],
+      "occasions": ["holiday", "birthday"]
+    },
+    {
+      "title": "Boys Solid Cord Jogger Set - Grey",
+      "handle": "boys-solid-cord-jogger-set-grey",
+      "price": 1499,
+      "image": "/images/categories/boys/cord-sets.jpg",
+      "category": "cord-sets",
+      "gender": "boys",
+      "collections": ["boys-cord-sets", "sets-suits", "cord-sets", "lounge-wear"],
+      "occasions": ["casual-wear", "playdate"]
+    }
+  ]
+}

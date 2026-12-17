@@ -1,0 +1,32 @@
+/* PDP quantity box: 87×48, 1px border, 10px radius (DESIGN-SPEC §5) */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  min-width: 87px;
+  padding: 0 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--button-radius);
+  background: #fff;
+  flex: none;
+  transition: border-color var(--dur) var(--ease);
+}
+.qty:focus-within { border-color: var(--color-body); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 38px;
+  border-radius: 8px;
+  color: var(--color-body);
+}
+.btn:hover:not(:disabled) { background: var(--bg-body-darken); }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.value { min-width: 20px; text-align: center; font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* Small variant for cart lines */
+.sm { height: 36px; min-width: 92px; border-radius: 8px; }
+.sm .btn { width: 26px; height: 28px; }
+.sm .value { font-size: 14px; }

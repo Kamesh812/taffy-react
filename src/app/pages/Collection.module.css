@@ -1,0 +1,93 @@
+/* Collection banner: 350px desktop, 240px mobile (reference: 350px) */
+.banner {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  background: #d9d4d0;
+  color: #fff;
+}
+.bannerImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bannerShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.04) 38%, rgba(0, 0, 0, 0.08) 60%, rgba(0, 0, 0, 0.5) 100%);
+}
+.bannerInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding-top: 22px;
+  padding-bottom: 30px;
+}
+.bannerText { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 52px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.25);
+}
+.bannerCount {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.shop { margin-top: 30px; }
+.gridWrap { margin-top: 26px; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  background: #fff;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  transition: border-color var(--dur) var(--ease);
+}
+.chip:hover { border-color: var(--color-body); }
+.clearAll {
+  margin-left: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 42px; }
+/* Pink pill 156×48, radius 10 (measured on the reference) */
+.loadMore { min-width: 156px; padding-inline: 30px; }
+.showing { font-size: 12px; line-height: 18px; letter-spacing: 0.4px; opacity: 0.6; }
+.showingEnd { margin-top: 34px; text-align: center; }
+
+.empty { padding: 80px 0 30px; text-align: center; }
+.emptyTitle { font-family: var(--font-heading); font-size: 28px; line-height: 36px; font-weight: 600; }
+.emptyText { margin: 8px 0 22px; font-size: 15px; line-height: 24px; opacity: 0.75; }
+
+.stripWrap { margin-bottom: 10px; }
+.drawerNote { font-size: 12px; line-height: 18px; letter-spacing: 0.4px; text-align: center; opacity: 0.65; }
+
+@media (max-width: 767px) {
+  .banner { height: 240px; }
+  .bannerInner { padding-top: 14px; padding-bottom: 18px; }
+  .title { font-size: 30px; line-height: 36px; }
+  .bannerText { gap: 4px 12px; }
+  .shop { margin-top: 22px; }
+  .gridWrap { margin-top: 18px; }
+}

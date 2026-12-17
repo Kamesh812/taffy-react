@@ -1,0 +1,36 @@
+.page { padding-top: 20px; padding-bottom: 90px; }
+.head { max-width: 720px; margin: 26px auto 0; text-align: center; }
+.icon { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: #fff0f8; color: #c72c8b; }
+.title { margin-top: 12px; font-family: var(--font-heading); font-weight: 600; font-size: 40px; line-height: 48px; }
+.intro { margin-top: 10px; font-size: 16px; line-height: 26px; opacity: 0.82; }
+
+.card { max-width: 900px; margin: 32px auto 0; padding: 24px; border: 1px solid var(--color-border); border-radius: 12px; background: #fff; }
+.cardHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cardTitle { font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 30px; }
+.tabs { display: inline-flex; padding: 3px; border-radius: 22px; background: var(--bg-body-darken); }
+.tab { height: 34px; padding: 0 20px; border-radius: 17px; font-size: 13px; line-height: 34px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.6; transition: background var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+.tabOn { background: var(--color-body); color: #fff; opacity: 1; }
+
+.tableWrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: 8px; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; min-width: 520px; }
+.table th, .table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+.table thead th { background: var(--bg-body-darken); font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.table tbody th { font-weight: 500; }
+.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:nth-child(even) { background: #fcfcfc; }
+.note { margin-top: 14px; font-size: 13px; line-height: 21px; opacity: 0.75; }
+
+.tips { max-width: 900px; margin: 26px auto 0; padding: 24px; border-radius: 12px; background: var(--bg-body-darken); }
+.tipsTitle { font-family: var(--font-heading); font-weight: 600; font-size: 22px; line-height: 30px; }
+.tipList { margin-top: 12px; padding-left: 22px; list-style: decimal; display: grid; gap: 8px; font-size: 15px; line-height: 24px; }
+.help { margin-top: 16px; font-size: 14px; line-height: 23px; opacity: 0.85; }
+.link { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .page { padding-bottom: 60px; }
+  .head { margin-top: 16px; }
+  .title { font-size: 28px; line-height: 36px; }
+  .intro { font-size: 15px; line-height: 24px; }
+  .card, .tips { padding: 16px; }
+  .cardTitle, .tipsTitle { font-size: 19px; line-height: 26px; }
+}

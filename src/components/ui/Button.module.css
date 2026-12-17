@@ -1,0 +1,59 @@
+/* Primary button: Syne 600 14px uppercase, 0.28px tracking, 48px tall, 10px radius (DESIGN-SPEC §1) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 30px;
+  border-radius: var(--button-radius);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.28px;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.primary {
+  background: var(--color-brand-pink);
+  border-color: var(--color-brand-pink);
+  color: #171717;
+}
+.primary:hover { background: #ff74bf; border-color: #ff74bf; }
+
+.dark {
+  background: var(--color-body);
+  border-color: var(--color-body);
+  color: #fff;
+}
+.dark:hover { background: #2d2d2d; border-color: #2d2d2d; }
+
+.outline {
+  background: transparent;
+  border-color: var(--color-body);
+  color: var(--color-body);
+}
+.outline:hover { background: var(--color-body); color: #fff; }
+
+.ghost {
+  background: #fff;
+  border-color: var(--color-border);
+  color: var(--color-body);
+}
+.ghost:hover { border-color: var(--color-body); }
+
+.sm { height: 40px; padding: 0 20px; font-size: 12px; letter-spacing: 0.24px; }
+.lg { height: 52px; padding: 0 36px; }
+.block { width: 100%; }

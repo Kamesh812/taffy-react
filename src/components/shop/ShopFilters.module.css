@@ -1,0 +1,43 @@
+.wrap { display: grid; gap: 26px; }
+.group { margin: 0; padding: 0 0 22px; border: 0; border-bottom: 1px solid var(--color-border); min-width: 0; }
+.legend { padding: 0; margin-bottom: 12px; font-family: var(--font-heading); font-size: 18px; line-height: 26px; font-weight: 600; }
+.options { display: grid; gap: 2px; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 0;
+  font-size: 15px;
+  line-height: 22px;
+  cursor: pointer;
+}
+.option input { width: 17px; height: 17px; margin: 0; accent-color: var(--color-body); flex: none; }
+.optLabel { flex: 1; }
+.optCount { font-size: 13px; opacity: 0.55; font-variant-numeric: tabular-nums; }
+.disabled { opacity: 0.45; cursor: not-allowed; }
+
+.hint { margin-bottom: 10px; font-size: 13px; line-height: 19px; opacity: 0.65; }
+.priceRow { display: flex; align-items: center; gap: 8px; }
+.dash { flex: none; opacity: 0.5; }
+.priceField {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--color-form-border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+}
+.priceField:focus-within { border-color: var(--color-body); box-shadow: 0 0 0 1px var(--color-body); }
+.currency { opacity: 0.7; flex: none; }
+.priceField input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; font-size: 15px; }
+.priceField input::-webkit-outer-spin-button,
+.priceField input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.priceField input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

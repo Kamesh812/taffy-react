@@ -1,0 +1,13 @@
+.nav { font-size: 12px; line-height: 19px; color: var(--color-body); }
+.list { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; }
+.item { display: inline-flex; align-items: center; min-width: 0; }
+.sep { margin: 0 8px; opacity: 0.45; }
+.link { opacity: 0.78; transition: opacity var(--dur) var(--ease); }
+.link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.item span[aria-current] { opacity: 0.95; }
+
+/* Over photos */
+.light { color: #fff; }
+.light .link,
+.light .item span[aria-current] { opacity: 0.92; }
+.light .link:hover { opacity: 1; }

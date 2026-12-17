@@ -1,0 +1,25 @@
+/* Product-page accordion: Poppins 400 20px trigger (48px tall), 15px body copy */
+.item { border-bottom: 1px solid var(--color-border); }
+.heading { margin: 0; font: inherit; }
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--color-body);
+}
+.icon { display: inline-flex; flex: none; color: var(--color-body); }
+.panel { overflow: hidden; }
+.inner { padding: 2px 0 20px; font-size: 15px; line-height: 25px; }
+.inner p + p { margin-top: 8px; }
+.inner ul { list-style: disc; padding-left: 20px; }
+.inner li + li { margin-top: 4px; }
+.inner a { text-decoration: underline; text-underline-offset: 3px; }

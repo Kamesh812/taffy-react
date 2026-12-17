@@ -1,0 +1,193 @@
+/* Product page: breadcrumb row, 2-col top (2×2 gallery | 480px info column), reviews, related, seasons tiles */
+.page { padding-bottom: 30px; }
+.crumbs { padding-top: 20px; padding-bottom: 20px; }
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 480px;
+  column-gap: 60px;
+  align-items: start;
+}
+@media (max-width: 1279px) and (min-width: 1068px) {
+  .top { grid-template-columns: minmax(0, 1fr) 410px; column-gap: 40px; }
+}
+
+/* ── Gallery (desktop 2×2, 2:3 images, 3px gaps) ── */
+.galleryGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+.galleryCell { margin: 0; aspect-ratio: 2 / 3; background: var(--bg-body-darken); overflow: hidden; }
+.galleryImg { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Gallery (mobile / tablet slider) ── */
+.sliderWrap { display: none; }
+.slider { scroll-behavior: smooth; }
+.slide { flex: 0 0 100%; aspect-ratio: 2 / 3; background: var(--bg-body-darken); overflow: hidden; }
+.counter {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 11px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+.slideArrow {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.14);
+  color: var(--color-body);
+}
+.slideArrow:disabled { opacity: 0.35; }
+.slidePrev { left: 10px; }
+.slideNext { right: 10px; }
+
+/* ── Info column ── */
+.info { min-width: 0; }
+.vendor { font-size: 11px; line-height: 17.6px; letter-spacing: 1.1px; text-transform: uppercase; }
+.title { margin-top: 10px; font-weight: 500; font-size: 28px; line-height: 34px; text-transform: capitalize; }
+.price { margin-top: 6px; font-size: 20px; line-height: 32px; letter-spacing: 0.4px; }
+.from { font-size: 12px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; }
+.tax { margin-top: 2px; font-size: 12px; line-height: 18px; opacity: 0.65; }
+
+/* Pink "Better Together" promo (white 75% inner box, radius 10) */
+.promo {
+  margin-top: 18px;
+  padding: 16px 18px 14px;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #ffe9f4 0%, #ffd2e9 46%, #ffb1da 100%);
+  color: #301526;
+}
+.promoHead { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.promoKicker { font-size: 10px; line-height: 14px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+.promoTitle { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; font-family: var(--font-heading); font-weight: 600; line-height: 1; }
+.promoTitle > span:first-child { font-size: 27px; letter-spacing: -0.4px; }
+.promoGet { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #c41d80; }
+.promoPct { font-size: 38px; line-height: 0.9; color: #dd2f95; letter-spacing: -1px; }
+.promoPct sup { margin-left: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; vertical-align: super; }
+.promoLead { margin-top: 2px; font-size: 12px; line-height: 18px; opacity: 0.8; }
+.promoCaption { margin-top: 10px; font-size: 12px; line-height: 18px; }
+.promoBox { margin-top: 7px; padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.75); }
+.promoPrices { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.promoDeal { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: 0.3px; color: #c41d80; }
+.promoPrices s { font-size: 13px; line-height: 18px; opacity: 0.6; }
+.promoMsg { margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #fff; font-size: 12px; line-height: 18px; }
+.promoFine { margin-top: 8px; font-size: 10.5px; line-height: 15px; opacity: 0.68; }
+
+.sizeBlock { margin-top: 22px; }
+.sizeLabel { font-size: 11px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; }
+.sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 15px; margin-top: 10px; }
+.sizeBox {
+  height: 48px;
+  padding: 5px 6px;
+  border-radius: 2px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 20.8px;
+  letter-spacing: 0.26px;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.sizeBox:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--color-body); }
+.sizeSelected { box-shadow: inset 0 0 0 1.5px var(--color-body); font-weight: 600; }
+.sizeBox:disabled { opacity: 0.42; text-decoration: line-through; cursor: not-allowed; box-shadow: inset 0 0 0 1px var(--color-border); }
+.gender { margin-top: 16px; font-size: 11px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; }
+
+.buyRow { display: flex; gap: 10px; margin-top: 22px; }
+.addBtn { flex: 1; min-width: 0; }
+.buyNow { margin-top: 10px; }
+.availabilityNote { margin-top: 8px; font-size: 12px; line-height: 18px; opacity: 0.72; }
+
+.wishRow { margin-top: 14px; }
+.wishBtn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; }
+.wishBtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wishOn { font-weight: 600; }
+
+.helperLinks { display: flex; flex-wrap: wrap; align-items: center; margin-top: 14px; font-size: 13px; line-height: 20px; }
+.helperLinks li { display: inline-flex; align-items: center; }
+.helperLinks li + li::before { content: '|'; margin: 0 10px; opacity: 0.4; }
+.helperLinks a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(21, 21, 21, 0.4); }
+.helperLinks a:hover { text-decoration-color: var(--color-body); }
+
+.accordions { margin-top: 26px; border-top: 1px solid var(--color-border); }
+
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
+.shareLabel { margin-right: 4px; font-size: 11px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.7; }
+.shareBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-body);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.shareBtn:hover { border-color: var(--color-body); background: var(--bg-body-darken); }
+.copied { font-size: 12px; line-height: 16px; color: var(--color-instock); }
+
+/* Seasons Must Haves: 3 columns × 2 rows, 4:5 photos */
+.seasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 28px; }
+.seasonTile { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.seasonMedia { display: block; width: 100%; aspect-ratio: 4 / 5; background: var(--bg-body-darken); overflow: hidden; }
+.seasonMedia img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.seasonMedia:hover img { transform: scale(1.035); }
+.seasonLabel { margin-top: 18px; text-align: center; }
+
+/* Sticky mobile add-to-cart bar */
+.stickyBar { display: none; }
+
+@media (max-width: 1067px) {
+  .page { padding-bottom: 82px; }
+  .crumbs { padding-top: 14px; padding-bottom: 16px; }
+  .top { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .galleryGrid { display: none; }
+  .sliderWrap {
+    display: block;
+    position: relative;
+    margin-inline: calc(var(--page-inset) * -1);
+  }
+  .title { font-size: 25px; line-height: 31px; }
+
+  .stickyBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px var(--page-inset);
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  }
+  .stickyThumb { width: 44px; height: 44px; flex: none; object-fit: cover; background: var(--bg-body-darken); }
+  .stickyInfo { flex: 1; min-width: 0; }
+  .stickyTitle { font-size: 12px; line-height: 16px; font-weight: 500; text-transform: capitalize; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stickyPrice { font-size: 13px; line-height: 18px; }
+  .stickyBtn { flex: none; padding: 0 18px; }
+}
+
+@media (min-width: 600px) and (max-width: 1067px) {
+  .sliderWrap { max-width: 560px; margin-inline: auto; }
+}
+
+@media (max-width: 767px) {
+  .sizes { gap: 9px; }
+  .sizeBox { font-size: 11.5px; padding-inline: 2px; }
+  .seasons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 9px; }
+  .seasonLabel { margin-top: 13px; font-size: 12.5px; }
+}

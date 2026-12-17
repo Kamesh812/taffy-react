@@ -1,0 +1,31 @@
+.page { padding-top: 20px; padding-bottom: 90px; }
+.head { max-width: 680px; margin: 28px auto 0; text-align: center; }
+.title { font-family: var(--font-heading); font-weight: 600; font-size: 40px; line-height: 48px; }
+.intro { margin-top: 8px; font-size: 16px; line-height: 26px; opacity: 0.82; }
+.note { max-width: 620px; margin: 18px auto 0; padding: 9px 14px; border: 1px dashed #b5b5b5; border-radius: 8px; background: var(--bg-body-darken); font-size: 12.5px; line-height: 19px; text-align: center; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 32px; }
+.card { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.media { position: relative; aspect-ratio: 4 / 3; background: var(--bg-body-darken); overflow: hidden; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.tag { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.94); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; }
+.body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+.date { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.6; }
+.cardTitle { margin-top: 7px; font-family: var(--font-heading); font-weight: 600; font-size: 20px; line-height: 27px; }
+.excerpt { margin-top: 8px; font-size: 14px; line-height: 23px; opacity: 0.8; }
+.soon { margin-top: auto; padding-top: 16px; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.55; }
+
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; margin-top: 44px; }
+.cta p { font-size: 15px; line-height: 24px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .card:last-child { grid-column: 1 / -1; max-width: 460px; }
+}
+@media (max-width: 600px) {
+  .page { padding-bottom: 60px; }
+  .head { margin-top: 16px; }
+  .title { font-size: 30px; line-height: 38px; }
+  .grid { grid-template-columns: 1fr; margin-top: 22px; }
+  .card:last-child { max-width: none; }
+}

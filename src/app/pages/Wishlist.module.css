@@ -1,0 +1,18 @@
+.page { padding-top: 34px; padding-bottom: 80px; }
+.head { text-align: center; }
+.title { font-family: var(--font-heading); font-weight: 600; font-size: 38px; line-height: 46px; }
+.count { margin-top: 6px; font-size: 14px; line-height: 22px; opacity: 0.7; }
+
+.empty { display: flex; flex-direction: column; align-items: center; padding: 60px 0 30px; text-align: center; }
+.icon { display: inline-flex; align-items: center; justify-content: center; width: 78px; height: 78px; border-radius: 50%; background: #fff0f8; color: #d43a99; margin-bottom: 16px; }
+.emptyTitle { font-family: var(--font-heading); font-size: 26px; line-height: 34px; font-weight: 600; }
+.emptyText { margin: 8px 0 22px; font-size: 15px; line-height: 24px; opacity: 0.75; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 26px; }
+.hint { max-width: 430px; font-size: 12px; line-height: 18px; opacity: 0.65; }
+.gridWrap { margin-top: 34px; }
+
+@media (max-width: 767px) {
+  .page { padding-top: 22px; padding-bottom: 56px; }
+  .title { font-size: 28px; line-height: 36px; }
+}

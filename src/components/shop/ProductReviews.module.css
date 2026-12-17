@@ -1,0 +1,42 @@
+.section { max-width: 960px; margin: 84px auto 0; padding-inline: var(--page-inset); }
+.heading { font-family: var(--font-heading); font-weight: 400; font-size: 26px; line-height: 36px; text-align: center; }
+
+.summary {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 760px;
+  margin: 22px auto 0;
+}
+.score { text-align: center; }
+.stars { display: inline-flex; gap: 2px; color: var(--color-star); }
+.based { margin-top: 6px; font-size: 14px; line-height: 21px; }
+.average { font-size: 13px; line-height: 19px; opacity: 0.7; }
+.average strong { font-weight: 600; opacity: 1; }
+
+.bars { display: grid; gap: 7px; }
+.barRow { display: grid; grid-template-columns: 58px minmax(0, 1fr) 34px; align-items: center; gap: 10px; font-size: 12px; line-height: 16px; }
+.barLabel { white-space: nowrap; opacity: 0.75; }
+.barTrack { height: 9px; border-radius: 5px; background: #f1f1f1; overflow: hidden; }
+.barFill { display: block; height: 100%; border-radius: 5px; background: var(--color-brand-pink); }
+.barCount { text-align: right; font-variant-numeric: tabular-nums; opacity: 0.7; }
+
+.cards { margin-top: 34px; display: grid; gap: 0; }
+.card { padding: 22px 0; border-top: 1px solid var(--color-border); }
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.date { font-size: 12px; line-height: 18px; opacity: 0.6; }
+.cardTitle { margin-top: 8px; font-size: 15px; line-height: 22px; font-weight: 700; }
+.cardBody { margin-top: 2px; font-size: 15px; line-height: 24px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; font-size: 12px; line-height: 18px; }
+.name { font-weight: 600; }
+.verified { display: inline-flex; align-items: center; gap: 4px; color: var(--color-instock); }
+.size { opacity: 0.65; }
+.note { margin-top: 6px; font-size: 11px; line-height: 17px; color: #8a8a8a; text-align: center; }
+
+@media (max-width: 767px) {
+  .section { margin-top: 54px; padding-inline: var(--page-inset); }
+  .heading { font-size: 23px; line-height: 32px; }
+  .summary { grid-template-columns: 1fr; gap: 18px; margin-top: 16px; }
+  .bars { max-width: 320px; margin-inline: auto; width: 100%; }
+}

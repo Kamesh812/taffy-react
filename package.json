@@ -12,7 +12,8 @@
     "assets:placeholders": "node scripts/make-placeholders.mjs",
     "assets:doc": "node scripts/gen-images-md.mjs",
     "test:layout": "node tests/home-layout.mjs",
-    "test:home": "node tests/home-interactions.mjs"
+    "test:home": "node tests/home-interactions.mjs",
+    "test:inner": "node tests/inner-pages.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.1",

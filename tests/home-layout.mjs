@@ -2,14 +2,13 @@
 // usage: node tests/home-layout.mjs [baseURL]   (default http://localhost:4173, i.e. `npm run preview`)
 // Reports: header height, section order + heights, card/tile sizes, horizontal overflow, broken images, console errors.
 // Saves full-page screenshots to tests/screenshots/.
-import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import { applyMediaMode, expectedError, MODE } from './media-mode.mjs';
+import { launchBrowser } from './launch.mjs';
 
 const BASE = process.argv[2] || 'http://localhost:4173';
 const WIDTHS = [[1440, 900], [1024, 768], [768, 1024], [375, 812]];
-const exe = ['/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
-const browser = await chromium.launch(exe ? { executablePath: exe } : {});
+const browser = await launchBrowser();
 fs.mkdirSync('tests/screenshots', { recursive: true });
 let failures = 0;
 
