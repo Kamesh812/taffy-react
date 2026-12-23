@@ -1,6 +1,7 @@
 import { panels } from '../../data/media/images.js';
 import { community } from '../../data/content/home.js';
 import Img from '../media/Img.jsx';
+import FloatingCandies from './FloatingCandies.jsx';
 import { revealGroup, revealMedia } from '../../lib/reveal.js';
 import styles from './Community.module.css';
 
@@ -19,10 +20,13 @@ export default function Community() {
           <span className={styles.artText} data-reveal-item>{community.panel.text}</span>
         </span>
       </a>
-      <div ref={revealGroup} className={styles.copy}>
-        <h2 className={styles.heading}>{community.heading}</h2>
-        <p>{community.body[0]}</p>
-        <p>{community.body[1]}</p>
+      <div className={styles.side}>
+        <div className={styles.candies}><FloatingCandies /></div>
+        <div ref={revealGroup} className={styles.copy}>
+          <h2 className={styles.heading}>{community.heading}</h2>
+          <p>{community.body[0]}</p>
+          <p>{community.body[1]}</p>
+        </div>
       </div>
     </section>
   );

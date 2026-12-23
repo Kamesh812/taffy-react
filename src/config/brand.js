@@ -27,14 +27,14 @@ const brand = {
     whatsappUrl: '#community-link-placeholder', // [PLACEHOLDER] your WhatsApp community invite link
   },
 
-  /* ── Footer contact details ([PLACEHOLDER] all of these) ───── */
+  /* ── Contact details: footer, contact page, FAQ and policies ─── */
   contact: {
-    companyName: '[Company Name Pvt. Ltd.]',
-    address: '[Street address, Area, City – PIN code]',
+    companyName: 'ZALIO Pvt. Ltd.',
+    address: 'Anna Salai, Chennai – 600006',
     officeHours: '10AM – 7PM',
-    phone: '+91 00000 00000',
+    phone: '0987654321',
     phoneHours: '10AM – 7PM',
-    email: 'support@zalio.example',
+    email: 'support@zalio.example', // [PLACEHOLDER]
   },
 
   /* ── Figures quoted on the homepage ([PLACEHOLDER] replace with your own numbers) ── */

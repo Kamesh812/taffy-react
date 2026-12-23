@@ -1,0 +1,54 @@
+/* Sized in container units, so the rack always fits the space beside the photo without changing its height */
+.rack {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+}
+
+.rail {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 4%;
+  display: flex;
+  justify-content: space-around;
+  border-top: 3px solid var(--color-body);
+  border-radius: 2px;
+}
+.rail + .rail { top: 52%; }
+
+.item { width: 23cqw; }
+.item:nth-child(2) { margin-top: 3.5cqh; }
+.rail + .rail .item:nth-child(2) { margin-top: 0; }
+.rail + .rail .item:nth-child(odd) { margin-top: 3.5cqh; }
+
+/* Swings from the top of the hook */
+.hanger {
+  display: block;
+  margin-top: -1.2cqw;
+  color: var(--color-body);
+  transform-origin: 50% 0;
+  animation: swing 4.6s ease-in-out infinite alternate;
+}
+.item:nth-child(2) .hanger { animation-duration: 5.4s; animation-delay: -2.1s; }
+.item:nth-child(3) .hanger { animation-duration: 5s; animation-delay: -3.7s; }
+.rail + .rail .hanger { animation-direction: alternate-reverse; }
+
+/* The lower hangers still reach the rail: a thin cord joins them to it */
+.item { position: relative; }
+.item::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 3.5cqh; margin-left: -0.75px; background: var(--color-body); }
+.item:nth-child(odd)::before, .rail + .rail .item:nth-child(2)::before { display: none; }
+.rail + .rail .item:nth-child(odd)::before { display: block; }
+
+.hook { display: block; width: 100%; height: auto; overflow: visible; }
+.photo { display: block; aspect-ratio: 2 / 3; margin-top: -1px; overflow: hidden; background: var(--bg-body-darken); }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s var(--ease); }
+
+@media (hover: hover) {
+  .hanger:hover { animation-play-state: paused; }
+  .hanger:hover .photo img { scale: 1.05; }
+}
+.hanger:focus-visible { animation-play-state: paused; }
+
+@keyframes swing { from { rotate: -2.6deg; } to { rotate: 2.6deg; } }

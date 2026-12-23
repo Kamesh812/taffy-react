@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom';
 import { panels } from '../../data/media/images.js';
 import { tooCoolPanel } from '../../data/content/home.js';
 import Img from '../media/Img.jsx';
+import WardrobeRail from './WardrobeRail.jsx';
 import { revealMedia } from '../../lib/reveal.js';
 import styles from './ImagePanel.module.css';
 
 /**
- * Reference "image with text" block: a tall 9:16 image in the left 40% column; the right column is
- * empty on the reference and is kept empty here. The artwork's words are recreated as HTML.
+ * Reference "image with text" block: a tall 9:16 image in the left 40% column; the right column
+ * holds the animated clothes rails (hidden on mobile, where the photo is full width). The artwork's words are recreated as HTML.
  */
 export default function ImagePanel() {
   const t = tooCoolPanel;
@@ -22,7 +23,7 @@ export default function ImagePanel() {
           </span>
         </span>
       </Link>
-      <div className={styles.empty} />
+      <div className={styles.empty}><WardrobeRail /></div>
     </section>
   );
 }

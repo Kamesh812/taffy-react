@@ -1,10 +1,17 @@
 .section {
-  margin-top: 20px;
+  margin-top: calc(var(--section-spacing) - 30px); /* the reviews above end with 30px of padding */
+  margin-bottom: var(--section-spacing);
   display: grid;
   grid-template-columns: 60% 1fr;
   align-items: center;
 }
-@media (max-width: 767px) { .section { grid-template-columns: 1fr; } }
+/* Sweets drift around the text; on mobile there is no open space, so they are left out */
+.side { position: relative; align-self: stretch; display: grid; align-items: center; }
+.candies { position: absolute; inset: 0; }
+@media (max-width: 767px) {
+  .section { grid-template-columns: 1fr; margin-bottom: 0; }
+  .candies { display: none; }
+}
 
 .media {
   position: relative;
@@ -61,6 +68,7 @@
 }
 
 .copy {
+  position: relative;
   padding: 40px 50px;
   max-width: 470px;
   justify-self: center;

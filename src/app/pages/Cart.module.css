@@ -1,4 +1,4 @@
-.page { padding-bottom: 10px; }
+.page { padding-bottom: var(--section-spacing); }
 
 /* ── Empty state ── */
 .empty { display: flex; flex-direction: column; align-items: center; padding-top: 92px; padding-bottom: 30px; text-align: center; }

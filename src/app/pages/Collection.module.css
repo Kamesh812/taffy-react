@@ -80,7 +80,7 @@
 .emptyTitle { font-family: var(--font-heading); font-size: 28px; line-height: 36px; font-weight: 600; }
 .emptyText { margin: 8px 0 22px; font-size: 15px; line-height: 24px; opacity: 0.75; }
 
-.stripWrap { margin-bottom: 10px; }
+.stripWrap { margin-bottom: var(--section-spacing); }
 .drawerNote { font-size: 12px; line-height: 18px; letter-spacing: 0.4px; text-align: center; opacity: 0.65; }
 
 @media (max-width: 767px) {

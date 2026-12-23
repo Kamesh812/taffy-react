@@ -1,5 +1,5 @@
 .band {
-  margin-top: 0; /* sits directly under the boys' tiles, as on the reference */
+  margin-top: calc(var(--section-spacing) / 2);
   padding: 30px 0;
   overflow: hidden;
 }

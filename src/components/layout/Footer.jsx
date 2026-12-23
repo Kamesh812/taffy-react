@@ -1,15 +1,28 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import brand from '../../config/brand.js';
 import { footerMenus } from '../../data/navigation/navigation.js';
 import styles from './Footer.module.css';
 
-// Link column: always open on tablet/desktop; a tap-to-open list on mobile.
+const MOBILE = '(max-width: 767px)';
+const watchMobile = (onChange) => {
+  const m = window.matchMedia(MOBILE);
+  m.addEventListener('change', onChange);
+  return () => m.removeEventListener('change', onChange);
+};
+
+// Link column: always open on tablet/desktop, whatever width the page was first loaded at;
+// a tap-to-open list on mobile.
 function LinkColumn({ title, links }) {
-  const [open, setOpen] = useState(() => !window.matchMedia('(max-width: 767px)').matches);
+  const mobile = useSyncExternalStore(watchMobile, () => window.matchMedia(MOBILE).matches);
+  const [tapped, setTapped] = useState(false);
+  const onToggle = (e) => {
+    if (mobile) setTapped(e.currentTarget.open);
+    else e.currentTarget.open = true;
+  };
   return (
-    <details className={styles.col} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+    <details className={styles.col} open={!mobile || tapped} onToggle={onToggle}>
       <summary className={styles.title}>
         {title}
         <ChevronDown size={16} strokeWidth={1.5} className={styles.chev} aria-hidden />

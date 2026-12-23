@@ -1,0 +1,24 @@
+.field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sweet { position: absolute; }
+.sweet > svg { display: block; width: 100%; height: auto; overflow: visible; animation: drift 6s ease-in-out infinite alternate; }
+
+/* Three above the text, three below */
+.a { left: 14%; top: 7%; width: 30%; }
+.b { right: 10%; top: 12%; width: 34%; }
+.c { left: 44%; top: 28%; width: 28%; }
+.d { left: 12%; bottom: 28%; width: 32%; }
+.e { right: 14%; bottom: 9%; width: 30%; }
+.f { left: 16%; bottom: 9%; width: 30%; }
+.b > svg { animation-duration: 7s; animation-delay: -3s; }
+.c > svg { animation-duration: 5.4s; animation-delay: -1.5s; }
+.d > svg { animation-duration: 6.6s; animation-delay: -4s; }
+.e > svg { animation-duration: 7.4s; animation-delay: -2.4s; }
+.f > svg { animation-duration: 5.8s; animation-delay: -5s; }
+
+/* Tablet: the text takes more of the column, so keep only the outer sweets */
+@media (max-width: 1067px) { .c, .d { display: none; } }
+
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 16s linear infinite; }
+
+@keyframes drift { from { translate: 0 -14px; rotate: -9deg; } to { translate: 0 14px; rotate: 9deg; } }
+@keyframes spin { to { rotate: 360deg; } }

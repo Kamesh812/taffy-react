@@ -52,6 +52,5 @@
   .portraitSwipe .tile { flex: 0 0 42vw; scroll-snap-align: start; }
 }
 
-/* "Wardrobe Goal 24/7" follows the tall image panel closely (reference: no full section gap) */
-.afterPanel { margin-top: 40px; }
-@media (max-width: 767px) { .afterPanel { margin-top: var(--section-spacing); } }
+/* "Wardrobe Goal 24/7", below the tall image panel */
+.afterPanel { margin-top: var(--section-spacing); }

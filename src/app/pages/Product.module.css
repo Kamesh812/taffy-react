@@ -1,5 +1,5 @@
 /* Product page: breadcrumb row, 2-col top (2×2 gallery | 480px info column), reviews, related, seasons tiles */
-.page { padding-bottom: 30px; }
+.page { padding-bottom: var(--section-spacing); }
 .crumbs { padding-top: 20px; padding-bottom: 20px; }
 
 .top {
