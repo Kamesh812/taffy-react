@@ -5,6 +5,7 @@ import Img from '../../components/media/Img.jsx';
 import { collectionTiles, resolveCollection, collectionImages } from '../../data/products/collections.js';
 import brand from '../../config/brand.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './CollectionsIndex.module.css';
 
 // Give a few tiles their own photo so neighbouring tiles don't repeat the same banner.
@@ -24,7 +25,7 @@ export default function CollectionsIndex() {
 
   return (
     <div>
-      <section className={`container ${styles.head}`}>
+      <section ref={revealGroup} className={`container ${styles.head}`}>
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Collections' }]} className={styles.crumbs} />
         <h1 className={styles.title}>Every Moment, Every Style</h1>
         <p className={styles.intro}>
@@ -36,7 +37,7 @@ export default function CollectionsIndex() {
       <section className={`container ${styles.gridWrap}`} aria-label="All collections">
         <ul className={styles.grid}>
           {tiles.map((t) => (
-            <li key={t.handle} className={styles.cell}>
+            <li key={t.handle} ref={reveal} className={styles.cell}>
               <Link to={`/collections/${t.handle}`} className={styles.tile} aria-label={`${t.label} — ${t.count} products`}>
                 <Img src={t.image} alt="" ratio={[1, 1]} sizes="(min-width: 1068px) 31vw, (min-width: 768px) 46vw, 92vw" maxWidth={1080} className={styles.img} />
                 <span className={styles.labelBar}>

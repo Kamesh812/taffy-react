@@ -3,6 +3,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.jsx';
 import Accordion from '../../components/ui/Accordion.jsx';
 import { faq } from '../../data/content/info.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Faq.module.css';
 
 function Answer({ item }) {
@@ -24,12 +25,12 @@ export default function Faq() {
     <div className={`container ${styles.page}`}>
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Frequently Asked Questions' }]} />
 
-      <header className={styles.head}>
+      <header ref={revealGroup} className={styles.head}>
         <h1 className={styles.title}>Frequently Asked Questions</h1>
         <p className={styles.intro}>Everything you need to know about ordering, shipping, returns and more. Can&apos;t find your answer? <Link to="/pages/contact" className={styles.link}>Get in touch</Link>.</p>
       </header>
 
-      <nav className={styles.jump} aria-label="FAQ topics">
+      <nav ref={reveal} className={styles.jump} aria-label="FAQ topics">
         <ul>
           {faq.map((group, i) => (
             <li key={group.heading}><a href={`#faq-${i}`}>{group.heading}</a></li>
@@ -39,7 +40,7 @@ export default function Faq() {
 
       <div className={styles.groups}>
         {faq.map((group, i) => (
-          <section key={group.heading} id={`faq-${i}`} className={styles.group} aria-labelledby={`faq-heading-${i}`}>
+          <section ref={reveal} key={group.heading} id={`faq-${i}`} className={styles.group} aria-labelledby={`faq-heading-${i}`}>
             <h2 id={`faq-heading-${i}`} className={styles.groupTitle}>{group.heading}</h2>
             <div className={styles.items}>
               {group.items.map((item, j) => (
@@ -52,7 +53,7 @@ export default function Faq() {
         ))}
       </div>
 
-      <aside className={styles.help} aria-label="More help">
+      <aside ref={reveal} className={styles.help} aria-label="More help">
         <h2>Still need help?</h2>
         <p>Our support team is happy to answer anything not covered here.</p>
         <ul>

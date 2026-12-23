@@ -1,17 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { useLockBody } from '../../hooks/useLockBody.js';
 import styles from './SideDrawer.module.css';
 
 /**
  * Accessible side drawer (cart drawer, filter drawer): overlay + panel.
- * Only rendered while open, so closed drawers never add hidden content to the page.
+ * Only rendered while open (and for the short slide-out after closing), so closed drawers never add hidden content to the page.
  * Escape or clicking the overlay closes it; focus moves to the close button on open.
  */
 export default function SideDrawer({
   open, onClose, side = 'right', title, titleId = 'drawer-title', children, footer, className = '', bodyClassName = '',
 }) {
   const closeRef = useRef(null);
+  const [mounted, setMounted] = useState(open);
+  if (open && !mounted) setMounted(true);
+  const closing = mounted && !open;
   useLockBody(open);
 
   useEffect(() => {
@@ -28,13 +31,15 @@ export default function SideDrawer({
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   return (
     <>
-      <div className={styles.overlay} onClick={onClose} aria-hidden />
+      <div className={`${styles.overlay} ${closing ? styles.closing : ''}`} onClick={onClose} aria-hidden />
       <aside
-        className={`${styles.panel} ${side === 'left' ? styles.left : styles.right} ${className}`}
+        className={`${styles.panel} ${side === 'left' ? styles.left : styles.right} ${closing ? styles.closing : ''} ${className}`}
+        inert={closing || undefined}
+        onAnimationEnd={(e) => { if (closing && e.target === e.currentTarget) setMounted(false); }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

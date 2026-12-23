@@ -4,6 +4,7 @@ import { Ruler } from 'lucide-react';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.jsx';
 import { sizeGuide } from '../../data/content/info.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './SizeGuide.module.css';
 
 const TIPS = [
@@ -22,13 +23,13 @@ export default function SizeGuide() {
     <div className={`container ${styles.page}`}>
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Size Guide' }]} />
 
-      <header className={styles.head}>
+      <header ref={revealGroup} className={styles.head}>
         <span className={styles.icon} aria-hidden><Ruler size={26} strokeWidth={1.5} /></span>
         <h1 className={styles.title}>Size Guide</h1>
         <p className={styles.intro}>{sizeGuide.intro}</p>
       </header>
 
-      <section className={styles.card} aria-labelledby="size-chart-title">
+      <section ref={reveal} className={styles.card} aria-labelledby="size-chart-title">
         <div className={styles.cardHead}>
           <h2 id="size-chart-title" className={styles.cardTitle}>Body measurement chart</h2>
           <div className={styles.tabs} role="tablist" aria-label="Choose chart">
@@ -57,7 +58,7 @@ export default function SizeGuide() {
                 {sizeGuide.columns.map((c) => <th key={c} scope="col">{c}</th>)}
               </tr>
             </thead>
-            <tbody>
+            <tbody key={tab} className={styles.rows}>
               {rows.map((r) => (
                 <tr key={r.age}>
                   <th scope="row">{r.age}</th>
@@ -73,7 +74,7 @@ export default function SizeGuide() {
         <p className={styles.note}>{sizeGuide.note}</p>
       </section>
 
-      <section className={styles.tips} aria-labelledby="measure-title">
+      <section ref={reveal} className={styles.tips} aria-labelledby="measure-title">
         <h2 id="measure-title" className={styles.tipsTitle}>How to measure</h2>
         <ol className={styles.tipList}>
           {TIPS.map((t) => <li key={t}>{t}</li>)}

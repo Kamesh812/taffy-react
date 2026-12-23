@@ -10,7 +10,8 @@ import { useWishlist } from '../../context/WishlistContext.jsx';
 import styles from './Header.module.css';
 
 function Count({ n }) {
-  return <span className={styles.count} aria-hidden>{n}</span>;
+  // The key remounts the badge when the number changes, which replays its pop animation
+  return <span key={n} className={styles.count} aria-hidden>{n}</span>;
 }
 
 export default function Header() {

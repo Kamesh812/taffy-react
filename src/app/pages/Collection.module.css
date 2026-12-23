@@ -91,3 +91,14 @@
   .shop { margin-top: 22px; }
   .gridWrap { margin-top: 18px; }
 }
+
+/* Banner entrance */
+.bannerImg { animation: bannerSettle 1.4s var(--ease-out) backwards; }
+.bannerText > * { animation: bannerRise 0.7s var(--ease-out) 0.15s backwards; }
+.bannerText > * + * { animation-delay: 0.27s; }
+@keyframes bannerSettle { from { scale: 1.06; } to { scale: 1; } }
+@keyframes bannerRise { from { opacity: 0; translate: 0 24px; } to { translate: 0 0; } }
+
+/* Filter chips pop in */
+.chip { animation: chipIn 0.35s var(--ease-pop) backwards; }
+@keyframes chipIn { from { opacity: 0; scale: 0.8; } }

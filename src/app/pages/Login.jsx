@@ -6,6 +6,7 @@ import { useAccount, DEMO_PASSWORD } from '../../context/AccountContext.jsx';
 import { isEmail, runValidators } from '../../lib/validate.js';
 import { safeRedirect } from '../../lib/redirect.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { revealGroup } from '../../lib/reveal.js';
 import auth from './Account.module.css';
 import forms from '../../styles/forms.module.css';
 
@@ -46,7 +47,7 @@ export default function Login() {
   };
 
   return (
-    <div className={`container ${auth.authPage}`}>
+    <div ref={revealGroup} className={`container ${auth.authPage}`}>
       <h1 className={auth.authTitle}>Login</h1>
       <p className={auth.authSub}>Welcome back! Sign in to see your demo orders and saved addresses.</p>
 

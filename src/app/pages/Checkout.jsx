@@ -8,6 +8,7 @@ import { useAccount } from '../../context/AccountContext.jsx';
 import { hasValue, isEmail, isPhone, isPin, runValidators } from '../../lib/validate.js';
 import { formatPrice, formatDate } from '../../utils/format.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Checkout.module.css';
 import forms from '../../styles/forms.module.css';
 
@@ -21,7 +22,7 @@ function FieldError({ id, message }) {
 function Confirmation({ order, loggedIn }) {
   const a = order.address;
   return (
-    <div className={`container ${styles.confirm}`}>
+    <div ref={revealGroup} className={`container ${styles.confirm}`}>
       <span className={styles.confirmIcon} aria-hidden><BadgeCheck size={34} strokeWidth={1.5} /></span>
       <h1 className={styles.confirmTitle}>Demo order recorded</h1>
       <p className={styles.confirmLead} role="note">
@@ -127,7 +128,7 @@ export default function Checkout() {
 
   if (totals.count === 0) {
     return (
-      <div className={`container ${styles.empty}`}>
+      <div ref={revealGroup} className={`container ${styles.empty}`}>
         <ShoppingBag size={44} strokeWidth={1.2} aria-hidden />
         <h1>Your cart is empty</h1>
         <p>Add something to your bag before heading to the demo checkout.</p>
@@ -198,7 +199,7 @@ export default function Checkout() {
   });
   return (
     <div className={`container ${styles.page}`}>
-      <div className={styles.head}>
+      <div ref={revealGroup} className={styles.head}>
         <h1 className={styles.title}>Checkout</h1>
         <p className={styles.demo} role="note">
           <Lock size={15} strokeWidth={1.7} aria-hidden />
@@ -207,7 +208,7 @@ export default function Checkout() {
       </div>
 
       <div className={styles.grid}>
-        <form id="checkout-form" className={styles.form} onSubmit={submit} noValidate>
+        <form ref={revealGroup} id="checkout-form" className={styles.form} onSubmit={submit} noValidate>
           <fieldset className={styles.block}>
             <legend className={styles.legend}>1. Contact</legend>
             <div className={forms.field}>
@@ -279,7 +280,7 @@ export default function Checkout() {
           </fieldset>
         </form>
 
-        <aside className={styles.summary} aria-label="Order summary">
+        <aside ref={reveal} className={styles.summary} aria-label="Order summary">
           <h2 className={styles.sumTitle}>Order summary</h2>
           <ul className={styles.items}>
             {totals.items.map((it) => (

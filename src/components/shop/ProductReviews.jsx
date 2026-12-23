@@ -1,5 +1,6 @@
 import { BadgeCheck, Star } from 'lucide-react';
 import { reviewsFor, ratingBreakdown } from '../../data/testimonials/product-reviews.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './ProductReviews.module.css';
 
 function Stars({ n, size = 15 }) {
@@ -19,7 +20,7 @@ export default function ProductReviews({ product }) {
   return (
     <section id="reviews" className={styles.section} aria-labelledby="reviews-title">
       <h2 id="reviews-title" className={styles.heading}>Customer Reviews</h2>
-      <div className={styles.summary}>
+      <div ref={reveal} className={styles.summary}>
         <div className={styles.score}>
           <Stars n={Math.round(product.rating)} size={17} />
           <p className={styles.based}>Based on {product.reviewCount} reviews</p>
@@ -38,7 +39,7 @@ export default function ProductReviews({ product }) {
         </ul>
       </div>
 
-      <ul className={styles.cards}>
+      <ul ref={revealGroup} className={styles.cards}>
         {list.map((r) => (
           <li key={r.id} className={styles.card}>
             <div className={styles.cardTop}>

@@ -3,6 +3,7 @@ import { ClipboardList, Heart, MapPin } from 'lucide-react';
 import { useAccount } from '../../context/AccountContext.jsx';
 import { useWishlist } from '../../context/WishlistContext.jsx';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Account.module.css';
 
 export default function Account() {
@@ -15,7 +16,7 @@ export default function Account() {
       <h2 id="account-overview-title" className={styles.panelTitle}>Overview</h2>
       <p className={styles.panelSub}>A quick look at your demo account activity.</p>
 
-      <div className={styles.statGrid}>
+      <div ref={revealGroup} className={styles.statGrid}>
         <Link to="/account/orders" className={styles.statCard}>
           <span className={styles.statIcon} aria-hidden><ClipboardList size={17} strokeWidth={1.6} /></span>
           <span className={styles.statNum}>{orders.length}</span>
@@ -33,7 +34,7 @@ export default function Account() {
         </Link>
       </div>
 
-      <div className={styles.infoBox}>
+      <div ref={reveal} className={styles.infoBox}>
         <h3>Your details</h3>
         <dl className={styles.dl}>
           <div><dt>Name</dt><dd>{user.name}</dd></div>

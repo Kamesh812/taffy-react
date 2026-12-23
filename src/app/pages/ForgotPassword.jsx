@@ -4,6 +4,7 @@ import Button from '../../components/ui/Button.jsx';
 import { useAccount } from '../../context/AccountContext.jsx';
 import { isEmail } from '../../lib/validate.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import auth from './Account.module.css';
 import forms from '../../styles/forms.module.css';
 
@@ -26,7 +27,7 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className={`container ${auth.authPage}`}>
+    <div ref={revealGroup} className={`container ${auth.authPage}`}>
       <h1 className={auth.authTitle}>Forgot password</h1>
       <p className={auth.authSub}>Enter the email you use for your account and we&apos;ll tell you what a reset would look like.</p>
 
@@ -35,7 +36,7 @@ export default function ForgotPassword() {
       </div>
 
       {sent ? (
-        <div className={auth.successPanel} role="status">
+        <div ref={reveal} className={auth.successPanel} role="status">
           <h2>Check your inbox (not really)</h2>
           <p>
             If an account exists for <strong>{email.trim()}</strong>, a password reset link would be emailed to it. This demo

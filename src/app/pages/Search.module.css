@@ -73,3 +73,9 @@
   .title { font-size: 28px; line-height: 36px; }
   .results { margin-top: 30px; }
 }
+
+/* Filter chips pop in; suggestion chips respond to a press */
+.chip { animation: chipIn 0.35s var(--ease-pop) backwards; }
+.chipBtn { transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), scale var(--dur) var(--ease-pop); }
+.chipBtn:active { scale: 0.95; }
+@keyframes chipIn { from { opacity: 0; scale: 0.8; } }

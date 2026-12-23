@@ -13,6 +13,7 @@ import NotFound from './NotFound.jsx';
 import { resolveCollection, categoryStrip } from '../../data/products/collections.js';
 import { EMPTY_FILTERS, filterProducts, sortProducts, countActiveFilters, sortLabel } from '../../lib/shop.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Collection.module.css';
 
 const PAGE_SIZE = 8;
@@ -109,7 +110,7 @@ function CollectionView({ handle }) {
           <div className={styles.gridWrap}>
             <ProductGrid products={visible} label={`${collection.title} products`} />
             {visible.length < results.length ? (
-              <div className={styles.more}>
+              <div ref={reveal} className={styles.more}>
                 <Button className={styles.loadMore} onClick={() => setLimit((n) => n + PAGE_SIZE)}>
                   Load more
                 </Button>
@@ -120,7 +121,7 @@ function CollectionView({ handle }) {
             ) : null}
           </div>
         ) : (
-          <div className={styles.empty}>
+          <div ref={revealGroup} className={styles.empty}>
             <h2 className={styles.emptyTitle}>No products found</h2>
             <p className={styles.emptyText}>Try removing a filter or two to see more from this collection.</p>
             <Button onClick={clearAll}>Clear all filters</Button>

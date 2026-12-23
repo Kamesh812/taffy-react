@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SectionHeader from '../ui/SectionHeader.jsx';
 import Img from '../media/Img.jsx';
+import { revealGroup } from '../../lib/reveal.js';
 import styles from './CollectionTiles.module.css';
 
 /**
@@ -19,7 +20,7 @@ export default function CollectionTiles({ heading, subheading, tiles, variant = 
   return (
     <section className={afterPanel ? styles.afterPanel : 'section'}>
       <SectionHeader heading={heading} subheading={subheading} />
-      <ul className={`${styles.grid} ${styles[variant]}`}>
+      <ul ref={revealGroup} className={`${styles.grid} ${styles[variant]}`}>
         {tiles.map((t) => (
           <li key={t.label} className={styles.tile}>
             <Link to={t.href} className={styles.media} tabIndex={-1}>

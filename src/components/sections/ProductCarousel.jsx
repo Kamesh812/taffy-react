@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ProductCard from '../ui/ProductCard.jsx';
+import { revealGroup } from '../../lib/reveal.js';
 import styles from './ProductCarousel.module.css';
 
 /**
@@ -22,7 +23,8 @@ export default function ProductCarousel({ products, label }) {
     const el = track.current;
     el.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    return () => { el.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+    const stopReveal = revealGroup(el);
+    return () => { stopReveal?.(); el.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, [update]);
 
   const page = (dir) => {

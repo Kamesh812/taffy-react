@@ -29,3 +29,7 @@
   .row::-webkit-scrollbar { display: none; }
   .item { flex: 0 0 75%; padding-left: 0; scroll-snap-align: start; }
 }
+
+/* Playful icon tilt on hover */
+.icon { transition: rotate 0.35s var(--ease-pop), scale 0.35s var(--ease-pop); }
+@media (hover: hover) { .item:hover .icon { rotate: -10deg; scale: 1.12; } }

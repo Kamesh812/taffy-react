@@ -6,6 +6,7 @@ import { useAccount } from '../../context/AccountContext.jsx';
 import { productByHandle } from '../../data/products/products.js';
 import { formatPrice, formatDate } from '../../utils/format.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { revealGroup } from '../../lib/reveal.js';
 import styles from './Checkout.module.css';
 
 /** Read-only view of a recorded demo order, linked as /order/:id. */
@@ -17,7 +18,7 @@ export default function OrderConfirmation() {
 
   if (!order) {
     return (
-      <div className={`container ${styles.confirm}`}>
+      <div ref={revealGroup} className={`container ${styles.confirm}`}>
         <h1 className={styles.confirmTitle}>Order not found</h1>
         <p className={styles.confirmLead}>
           Demo orders are stored only in the browser where they were placed. We couldn&apos;t find order{' '}
@@ -33,7 +34,7 @@ export default function OrderConfirmation() {
 
   const a = order.address || {};
   return (
-    <div className={`container ${styles.confirm}`}>
+    <div ref={revealGroup} className={`container ${styles.confirm}`}>
       <span className={styles.confirmIcon} aria-hidden><BadgeCheck size={34} strokeWidth={1.5} /></span>
       <h1 className={styles.confirmTitle}>Demo order</h1>
       <p className={styles.confirmLead} role="note">

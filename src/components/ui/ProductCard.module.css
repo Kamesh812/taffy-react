@@ -1,4 +1,4 @@
-.card { position: relative; text-align: left; }
+.card { position: relative; text-align: left; transition: translate 0.35s var(--ease-out); }
 
 .media {
   position: relative;
@@ -15,7 +15,8 @@
   height: 100%;
   object-fit: cover;
 }
-.secondary { opacity: 0; transition: opacity var(--dur) var(--ease); }
+.primary { transition: scale 0.6s var(--ease); }
+.secondary { opacity: 0; transition: opacity var(--dur) var(--ease), scale 0.6s var(--ease); }
 
 .dots {
   position: absolute;
@@ -38,7 +39,11 @@
 .dots .dotActive { background: var(--color-body); }
 
 @media (hover: hover) {
+  .card:hover { translate: 0 -5px; }
+  .card:hover .primary,
+  .card:hover .secondary { scale: 1.05; }
   .card:hover .secondary { opacity: 1; }
+  .heart:hover { scale: 1.1; }
   .card:hover .dots { opacity: 1; }
 }
 
@@ -56,8 +61,16 @@
   background: #fff;
   color: #222;
   box-shadow: var(--shadow-heart);
+  transition: scale var(--dur) var(--ease-pop);
 }
+.heart:active { scale: 0.88; }
 .saved { color: var(--color-body); }
+.saved svg { animation: heartPop 0.45s var(--ease-out); }
+@keyframes heartPop {
+  0% { scale: 0.6; }
+  45% { scale: 1.35; }
+  100% { scale: 1; }
+}
 
 .info { padding-top: 19px; }
 
@@ -92,4 +105,11 @@
 
 @media (max-width: 767px) {
   .heart { top: 8px; right: 8px; width: 36px; height: 36px; padding: 8px; }
+}
+
+/* An invisible strip grows below the card by the same 5px it lifts, so the card never slides out from
+   under the mouse and flickers. */
+@media (hover: hover) {
+  .card::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0; transition: height 0.35s var(--ease-out); }
+  .card:hover::after { height: 5px; }
 }

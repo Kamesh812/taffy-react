@@ -162,3 +162,16 @@ a.statCard:hover { border-color: var(--color-body); box-shadow: 0 4px 16px rgba(
   .statGrid { grid-template-columns: 1fr; }
   .dl > div { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Dashboard cards lift on hover. The strip below grows by the lift, so the card never slips from under the mouse. */
+a.statCard {
+  position: relative;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), translate 0.35s var(--ease-out);
+}
+a.statCard::after { content: ''; position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 0; transition: height 0.35s var(--ease-out); }
+.navLink svg { transition: translate var(--dur) var(--ease-out); }
+@media (hover: hover) {
+  a.statCard:hover { translate: 0 -4px; }
+  a.statCard:hover::after { height: 4px; }
+  .navLink:hover svg { translate: 2px 0; }
+}

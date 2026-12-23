@@ -45,3 +45,7 @@
 .noticeOk { border-color: #b9e2c6; background: #f2faf4; color: #1e5b32; }
 .demo { border: 1px dashed #b5b5b5; background: var(--bg-body-darken); border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 20px; }
 .demo strong { font-weight: 600; }
+
+/* Messages ease in when they appear */
+.error, .notice { animation: messageIn 0.3s var(--ease-out); }
+@keyframes messageIn { from { opacity: 0; translate: 0 -5px; } }

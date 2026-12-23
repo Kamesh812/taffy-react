@@ -5,6 +5,7 @@ import { useAccount } from '../../context/AccountContext.jsx';
 import { productByHandle } from '../../data/products/products.js';
 import { formatPrice, formatDate } from '../../utils/format.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Account.module.css';
 
 export default function OrderDetail() {
@@ -16,7 +17,7 @@ export default function OrderDetail() {
   if (!order) {
     return (
       <section>
-        <div className={styles.emptyPanel}>
+        <div ref={reveal} className={styles.emptyPanel}>
           <h2>Order not found</h2>
           <p>We couldn&apos;t find a demo order with that number in this browser.</p>
           <Button to="/account/orders" variant="outline">Back to orders</Button>
@@ -39,7 +40,7 @@ export default function OrderDetail() {
 
       <div className={styles.detailGrid}>
         <div>
-          <ul className={styles.detailItems}>
+          <ul ref={revealGroup} className={styles.detailItems}>
             {order.items.map((it) => {
               const p = productByHandle[it.handle];
               return (
@@ -59,7 +60,7 @@ export default function OrderDetail() {
             })}
           </ul>
 
-          <dl className={styles.totals}>
+          <dl ref={reveal} className={styles.totals}>
             <div><dt>Subtotal</dt><dd>{formatPrice(order.subtotal)}</dd></div>
             {order.discount > 0 && <div className={styles.discountText}><dt>Buy 2 Get 40% Off</dt><dd>− {formatPrice(order.discount)}</dd></div>}
             <div><dt>Shipping{order.payment === 'cod' ? ' (COD)' : ''}</dt><dd>{order.shipping > 0 ? formatPrice(order.shipping) : 'Free'}</dd></div>
@@ -68,7 +69,7 @@ export default function OrderDetail() {
         </div>
 
         <div>
-          <div className={styles.detailBox}>
+          <div ref={reveal} className={styles.detailBox}>
             <h3>Shipping address</h3>
             <p>{a.name}</p>
             <p>{a.line1}{a.line2 ? `, ${a.line2}` : ''}</p>
@@ -76,11 +77,11 @@ export default function OrderDetail() {
             <p>Phone: {order.phone || a.phone}</p>
             {order.email && <p>Email: {order.email}</p>}
           </div>
-          <div className={styles.detailBox}>
+          <div ref={reveal} className={styles.detailBox}>
             <h3>Payment</h3>
             <p>{order.payment === 'cod' ? 'Cash on Delivery (₹100 shipping fee) — demo only' : 'Prepaid — demo only, no payment was processed'}</p>
           </div>
-          <div className={styles.detailBox}>
+          <div ref={reveal} className={styles.detailBox}>
             <h3>Status</h3>
             <p><strong>Demo order — not a real purchase.</strong> Nothing was charged and nothing will be shipped. Real order tracking needs a backend or e-commerce platform.</p>
           </div>

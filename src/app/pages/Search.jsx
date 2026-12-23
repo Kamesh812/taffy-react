@@ -10,6 +10,7 @@ import ShopFilters from '../../components/shop/ShopFilters.jsx';
 import { products, searchProducts } from '../../data/products/products.js';
 import { SORT_OPTIONS, EMPTY_FILTERS, filterProducts, sortProducts, countActiveFilters } from '../../lib/shop.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Search.module.css';
 
 const PAGE_SIZE = 12;
@@ -66,7 +67,7 @@ function SearchView({ q }) {
         <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Search' }]} />
       </div>
 
-      <header className={`container ${styles.head}`}>
+      <header ref={revealGroup} className={`container ${styles.head}`}>
         <h1 className={styles.title}>Search results</h1>
         <form className={styles.form} role="search" onSubmit={submit}>
           <label htmlFor="search-page-input" className="visually-hidden">Search products</label>
@@ -126,7 +127,7 @@ function SearchView({ q }) {
             <div className={styles.gridWrap}>
               <ProductGrid products={visible} label={`Results for ${q}`} />
               {visible.length < results.length ? (
-                <div className={styles.more}>
+                <div ref={reveal} className={styles.more}>
                   <Button onClick={() => setLimit((n) => n + PAGE_SIZE)}>Load more</Button>
                   <p className={styles.showing}>Showing {visible.length} of {results.length}</p>
                 </div>
@@ -135,7 +136,7 @@ function SearchView({ q }) {
               ) : null}
             </div>
           ) : (
-            <div className={styles.empty}>
+            <div ref={revealGroup} className={styles.empty}>
               <h2 className={styles.emptyTitle}>{hits.length ? 'No products match these filters' : `No results for “${q}”`}</h2>
               <p className={styles.emptyText}>
                 {hits.length
@@ -158,7 +159,7 @@ function SearchView({ q }) {
       )}
 
       {!q && (
-        <section className={`container ${styles.idle}`}>
+        <section ref={revealGroup} className={`container ${styles.idle}`}>
           <h2 className={styles.idleTitle}>Searching for something specific?</h2>
           <p className={styles.idleText}>Try a style, a colour or an occasion — or browse a category below.</p>
           <ul className={styles.idleChips}>

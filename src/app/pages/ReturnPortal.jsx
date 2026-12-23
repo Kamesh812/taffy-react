@@ -6,6 +6,7 @@ import Button from '../../components/ui/Button.jsx';
 import { returnReasons } from '../../data/content/info.js';
 import { hasValue, isEmail, runValidators } from '../../lib/validate.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './ReturnPortal.module.css';
 import forms from '../../styles/forms.module.css';
 
@@ -39,7 +40,7 @@ export default function ReturnPortal() {
     <div className={`container ${styles.page}`}>
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Return or Exchange' }]} />
 
-      <header className={styles.head}>
+      <header ref={revealGroup} className={styles.head}>
         <span className={styles.icon} aria-hidden><RotateCcw size={26} strokeWidth={1.5} /></span>
         <h1 className={styles.title}>Return or Exchange</h1>
         <p className={styles.intro}>
@@ -48,13 +49,13 @@ export default function ReturnPortal() {
         </p>
       </header>
 
-      <p className={styles.demo} role="note">
+      <p ref={reveal} className={styles.demo} role="note">
         <strong>Demo portal.</strong> This storefront has no order or logistics backend, so requests submitted here are
         not sent anywhere and no pickup is scheduled. In a live store this form would create a return ticket.
       </p>
 
       {done ? (
-        <section className={styles.success} aria-labelledby="return-done-title">
+        <section ref={reveal} className={styles.success} aria-labelledby="return-done-title">
           <span className={styles.successIcon} aria-hidden><CheckCircle2 size={34} strokeWidth={1.5} /></span>
           <h2 id="return-done-title">Request captured (demo)</h2>
           <p className={styles.ref}>Reference: <strong>{done.ref}</strong></p>
@@ -70,7 +71,7 @@ export default function ReturnPortal() {
         </section>
       ) : (
         <div className={styles.layout}>
-          <section className={styles.card} aria-labelledby="return-form-title">
+          <section ref={reveal} className={styles.card} aria-labelledby="return-form-title">
             <h2 id="return-form-title" className={styles.cardTitle}>Start a request</h2>
             <form className={`${forms.form} ${styles.form}`} onSubmit={submit} noValidate>
               <div className={forms.row}>
@@ -132,7 +133,7 @@ export default function ReturnPortal() {
             </form>
           </section>
 
-          <aside className={styles.side} aria-labelledby="return-help-title">
+          <aside ref={reveal} className={styles.side} aria-labelledby="return-help-title">
             <h2 id="return-help-title" className={styles.sideTitle}>Good to know</h2>
             <ul className={styles.facts}>
               <li><strong>7-day window</strong> from the date of delivery. Only one return or exchange per order.</li>

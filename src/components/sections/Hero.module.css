@@ -46,3 +46,10 @@
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
+
+/* Page-load entrance: the video settles, then the slogan rises line by line */
+.video { animation: heroSettle 1.8s var(--ease-out) backwards; }
+.title span { animation: heroRise 0.9s var(--ease-out) 0.2s backwards; }
+.title span + span { animation-delay: 0.36s; }
+@keyframes heroSettle { from { scale: 1.06; } to { scale: 1; } }
+@keyframes heroRise { from { opacity: 0; translate: 0 44px; } to { opacity: 1; translate: 0 0; } }

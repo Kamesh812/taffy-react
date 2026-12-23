@@ -4,6 +4,7 @@ import Button from '../../components/ui/Button.jsx';
 import { useAccount } from '../../context/AccountContext.jsx';
 import { hasValue, isPhone, isPin, runValidators } from '../../lib/validate.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal } from '../../lib/reveal.js';
 import styles from './Account.module.css';
 import forms from '../../styles/forms.module.css';
 
@@ -51,7 +52,7 @@ export default function Addresses() {
       <span className="visually-hidden" role="status">{saved ? 'Address saved' : ''}</span>
 
       {addresses.length === 0 && !open && (
-        <div className={styles.emptyPanel} style={{ marginTop: 18 }}>
+        <div ref={reveal} className={styles.emptyPanel} style={{ marginTop: 18 }}>
           <h2>No addresses saved</h2>
           <p>Add a delivery address to speed up your next demo checkout.</p>
           <Button onClick={() => setOpen(true)}>Add address</Button>
@@ -61,7 +62,7 @@ export default function Addresses() {
       {addresses.length > 0 && (
         <ul className={styles.addrGrid}>
           {addresses.map((a) => (
-            <li key={a.id} className={`${styles.addrCard} ${a.isDefault ? styles.addrDefault : ''}`}>
+            <li ref={reveal} key={a.id} className={`${styles.addrCard} ${a.isDefault ? styles.addrDefault : ''}`}>
               <p className={styles.addrName}>{a.name}{a.isDefault && <span className={styles.addrDefaultTag}>Default</span>}</p>
               <p>{a.line1}{a.line2 ? `, ${a.line2}` : ''}</p>
               <p>{a.city}, {a.state} – {a.pin}</p>
@@ -79,7 +80,7 @@ export default function Addresses() {
       )}
 
       {open && (
-        <div className={styles.addFormWrap}>
+        <div ref={reveal} className={styles.addFormWrap}>
           <h3>Add a new address</h3>
           <form className={forms.form} onSubmit={submit} noValidate>
             <div className={forms.row}>

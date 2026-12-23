@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import Img from '../media/Img.jsx';
+import { revealGroup } from '../../lib/reveal.js';
 import styles from './CategoryStrip.module.css';
 
 /** Square category tiles row shown under the grid on collection pages (6 on desktop, swipe on mobile). */
 export default function CategoryStrip({ items }) {
   return (
     <section className={`container ${styles.section}`} aria-label="Shop by category">
-      <ul className={`scroller ${styles.row}`}>
+      <ul ref={revealGroup} className={`scroller ${styles.row}`}>
         {items.map((it) => (
           <li key={it.handle} className={styles.tile}>
             <Link to={`/collections/${it.handle}`} className={styles.media} tabIndex={-1}>

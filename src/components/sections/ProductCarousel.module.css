@@ -10,6 +10,9 @@
   padding-inline: var(--page-inset);
   scroll-padding-inline: var(--page-inset);
   scroll-behavior: smooth;
+  /* Room for the card hover lift inside the clipped row; the two values cancel out, so nothing moves */
+  padding-top: 8px;
+  margin-top: -8px;
 }
 
 .slide {
@@ -32,8 +35,10 @@
   color: var(--color-body);
   box-shadow: var(--shadow-control);
   opacity: 0;
-  transition: opacity var(--dur) var(--ease);
+  transition: opacity var(--dur) var(--ease), scale var(--dur) var(--ease-pop);
 }
+.arrow:hover { scale: 1.08; }
+.arrow:active { scale: 0.94; }
 .prev { left: 26px; }
 .next { right: 26px; }
 

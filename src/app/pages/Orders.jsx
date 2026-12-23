@@ -5,6 +5,7 @@ import { useAccount } from '../../context/AccountContext.jsx';
 import { productByHandle } from '../../data/products/products.js';
 import { formatPrice, formatDate } from '../../utils/format.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal } from '../../lib/reveal.js';
 import styles from './Account.module.css';
 
 export default function Orders() {
@@ -17,7 +18,7 @@ export default function Orders() {
       <p className={styles.panelSub}>Demo orders placed in this browser show up here.</p>
 
       {orders.length === 0 ? (
-        <div className={styles.emptyPanel} style={{ marginTop: 18 }}>
+        <div ref={reveal} className={styles.emptyPanel} style={{ marginTop: 18 }}>
           <h2>No orders yet</h2>
           <p>When you place a demo order at checkout, it will be saved here in this browser.</p>
           <Button to="/collections/all">Start shopping</Button>
@@ -25,7 +26,7 @@ export default function Orders() {
       ) : (
         <div style={{ marginTop: 18 }}>
           {orders.map((o) => (
-            <article key={o.id} className={styles.orderCard}>
+            <article ref={reveal} key={o.id} className={styles.orderCard}>
               <div className={styles.orderTop}>
                 <div>
                   <p className={styles.orderId}>Order {o.id}</p>

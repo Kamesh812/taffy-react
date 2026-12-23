@@ -5,6 +5,7 @@ import { useWishlist } from '../../context/WishlistContext.jsx';
 import { useCart } from '../../context/CartContext.jsx';
 import { productByHandle } from '../../data/products/products.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Wishlist.module.css';
 
 export default function Wishlist() {
@@ -27,7 +28,7 @@ export default function Wishlist() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <header className={styles.head}>
+      <header ref={revealGroup} className={styles.head}>
         <h1 className={styles.title}>My Wishlist</h1>
         <p className={styles.count} aria-live="polite">
           {items.length === 0 ? 'Save your favourites and find them here anytime.' : `${items.length} saved ${items.length === 1 ? 'item' : 'items'} · saved in this browser`}
@@ -35,7 +36,7 @@ export default function Wishlist() {
       </header>
 
       {items.length === 0 ? (
-        <div className={styles.empty}>
+        <div ref={revealGroup} className={styles.empty}>
           <span className={styles.icon} aria-hidden><Heart size={34} strokeWidth={1.3} /></span>
           <h2 className={styles.emptyTitle}>Your wishlist is empty</h2>
           <p className={styles.emptyText}>Tap the heart on any product to keep it here for later.</p>
@@ -43,7 +44,7 @@ export default function Wishlist() {
         </div>
       ) : (
         <>
-          <div className={styles.actions}>
+          <div ref={reveal} className={styles.actions}>
             <Button onClick={addAll}><ShoppingBag size={16} strokeWidth={1.75} aria-hidden /> Add all to bag</Button>
             <p className={styles.hint}>Each item is added in the first available size. You can change sizes in the cart&apos;s product page.</p>
           </div>

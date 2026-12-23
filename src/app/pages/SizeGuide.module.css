@@ -34,3 +34,14 @@
   .card, .tips { padding: 16px; }
   .cardTitle, .tipsTitle { font-size: 19px; line-height: 26px; }
 }
+
+/* Icon pop, and a quick row-by-row fade when the chart tab changes */
+.icon svg { animation: iconPop 0.6s var(--ease-pop) 0.25s backwards; }
+.rows tr { animation: rowIn 0.35s ease-out backwards; }
+.rows tr:nth-child(2) { animation-delay: 0.03s; }
+.rows tr:nth-child(3) { animation-delay: 0.06s; }
+.rows tr:nth-child(4) { animation-delay: 0.09s; }
+.rows tr:nth-child(5) { animation-delay: 0.12s; }
+.rows tr:nth-child(n + 6) { animation-delay: 0.15s; }
+@keyframes iconPop { from { opacity: 0; scale: 0.3; } }
+@keyframes rowIn { from { opacity: 0; } }

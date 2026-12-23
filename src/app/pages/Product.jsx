@@ -17,6 +17,7 @@ import { useWishlist } from '../../context/WishlistContext.jsx';
 import { formatPrice } from '../../utils/format.js';
 import { offerUnitPrice, OFFER } from '../../lib/cart.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { revealGroup, revealMedia } from '../../lib/reveal.js';
 import styles from './Product.module.css';
 
 function ProductView({ handle }) {
@@ -98,7 +99,7 @@ function ProductView({ handle }) {
 
       <section className={`container ${styles.top}`} aria-label="Product details">
         {/* Desktop 2×2 gallery */}
-        <div className={styles.galleryGrid}>
+        <div ref={revealGroup} className={styles.galleryGrid}>
           {product.images.map((src, i) => (
             <figure key={`${src}-${i}`} className={styles.galleryCell}>
               <Img
@@ -115,7 +116,7 @@ function ProductView({ handle }) {
         </div>
 
         {/* Mobile / tablet swipe slider */}
-        <div className={styles.sliderWrap}>
+        <div ref={revealMedia} className={styles.sliderWrap}>
           <ul ref={trackRef} className={`scroller ${styles.slider}`} onScroll={onSlideScroll} aria-label="Product images">
             {product.images.map((src, i) => (
               <li key={`${src}-m-${i}`} className={styles.slide}>
@@ -140,7 +141,7 @@ function ProductView({ handle }) {
           </button>
         </div>
 
-        <div className={styles.info}>
+        <div ref={revealGroup} className={styles.info}>
           <p className={styles.vendor}>{product.vendor}</p>
           <h1 className={styles.title}>{product.title}</h1>
           <p className={styles.price}>
@@ -289,7 +290,7 @@ function ProductView({ handle }) {
 
       <section className="section">
         <SectionHeader heading="Seasons Must Haves" subheading="Check out our latest collection" />
-        <ul className={`container ${styles.seasons}`}>
+        <ul ref={revealGroup} className={`container ${styles.seasons}`}>
           {seasonsMustHaves.map((t) => (
             <li key={t.handle} className={styles.seasonTile}>
               <Link to={`/collections/${t.handle}`} className={styles.seasonMedia} tabIndex={-1}>

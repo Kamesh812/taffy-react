@@ -6,6 +6,7 @@ import Button from '../../components/ui/Button.jsx';
 import brand from '../../config/brand.js';
 import { hasValue, isEmail, isPhone, runValidators } from '../../lib/validate.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Contact.module.css';
 import forms from '../../styles/forms.module.css';
 
@@ -38,7 +39,7 @@ export default function Contact() {
     <div className={`container ${styles.page}`}>
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
 
-      <header className={styles.head}>
+      <header ref={revealGroup} className={styles.head}>
         <h1 className={styles.title}>Get in Touch!</h1>
         <p className={styles.intro}>
           At {brand.name}, we value every interaction with our visitors, clients, and partners. Whether you have a
@@ -48,10 +49,10 @@ export default function Contact() {
       </header>
 
       <section className={styles.formWrap} aria-labelledby="contact-form-title">
-        <h2 id="contact-form-title" className={styles.formTitle}>Let us know how can we help you?</h2>
+        <h2 ref={reveal} id="contact-form-title" className={styles.formTitle}>Let us know how can we help you?</h2>
 
         {sent ? (
-          <div className={styles.success} role="status">
+          <div ref={reveal} className={styles.success} role="status">
             <h3>Thanks, {sent.name}!</h3>
             <p>
               Your message has been captured in this demo. Because this storefront has no backend yet, no email was
@@ -61,7 +62,7 @@ export default function Contact() {
             <Button variant="outline" onClick={() => setSent(null)}>Send another message</Button>
           </div>
         ) : (
-          <form className={styles.form} onSubmit={submit} noValidate>
+          <form ref={revealGroup} className={styles.form} onSubmit={submit} noValidate>
             <div className={styles.row2}>
               <div className={forms.field}>
                 <label className={`${forms.label} visually-hidden`} htmlFor="contact-name">Name</label>
@@ -91,7 +92,7 @@ export default function Contact() {
       </section>
 
       <div className={styles.lower}>
-        <div className={styles.quick}>
+        <div ref={reveal} className={styles.quick}>
           <h2 className={styles.quickTitle}>Looking for a quick answer?</h2>
           <p>Many common questions are answered in our help pages.</p>
           <ul className={styles.quickLinks}>
@@ -102,7 +103,7 @@ export default function Contact() {
           </ul>
         </div>
 
-        <aside className={styles.contactBox} aria-labelledby="contact-details-title">
+        <aside ref={reveal} className={styles.contactBox} aria-labelledby="contact-details-title">
           <h2 id="contact-details-title" className={styles.contactTitle}>Contact Us</h2>
           <dl className={styles.contactList}>
             <div>

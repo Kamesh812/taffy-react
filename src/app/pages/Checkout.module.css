@@ -122,3 +122,7 @@
   .confirmCols { grid-template-columns: 1fr; }
   .confirmCard { padding: 16px; }
 }
+
+/* Success tick pops after the page settles */
+.confirmIcon svg { animation: tickPop 0.6s var(--ease-pop) 0.35s backwards; }
+@keyframes tickPop { from { opacity: 0; scale: 0.3; } }

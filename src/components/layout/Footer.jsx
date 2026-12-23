@@ -5,7 +5,7 @@ import brand from '../../config/brand.js';
 import { footerMenus } from '../../data/navigation/navigation.js';
 import styles from './Footer.module.css';
 
-// Link column: always open on tablet/desktop; a tap-to-open list on mobile (no animation).
+// Link column: always open on tablet/desktop; a tap-to-open list on mobile.
 function LinkColumn({ title, links }) {
   const [open, setOpen] = useState(() => !window.matchMedia('(max-width: 767px)').matches);
   return (

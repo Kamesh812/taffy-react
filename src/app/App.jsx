@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import SiteLayout from './layout/SiteLayout.jsx';
 import RequireAuth from './RequireAuth.jsx';
@@ -37,10 +37,25 @@ function ScrollToTop() {
   return null;
 }
 
+// Short fade when the page changes (opacity only, so fixed bars inside pages keep their position).
+function PageFade() {
+  const { pathname } = useLocation();
+  const previous = useRef(pathname);
+  useLayoutEffect(() => {
+    if (previous.current === pathname) return undefined;
+    previous.current = pathname;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const fade = document.getElementById('main')?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
+    return () => fade?.cancel();
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
     <>
       <ScrollToTop />
+      <PageFade />
       <SiteLayout>
         <Routes>
           <Route path="/" element={<Home />} />

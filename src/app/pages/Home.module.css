@@ -1,0 +1,14 @@
+/* Product cards lift 5px on hover (ProductCard.module.css). This invisible strip grows below the card by the
+   same amount at the same speed, so the card never slides out from under the mouse and flickers. */
+@media (hover: hover) {
+  .carousel article::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 0;
+    transition: height 0.35s var(--ease-out);
+  }
+  .carousel article:hover::after { height: 5px; }
+}

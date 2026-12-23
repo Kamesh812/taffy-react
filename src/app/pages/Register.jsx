@@ -5,6 +5,7 @@ import { useAccount } from '../../context/AccountContext.jsx';
 import { isEmail, isPhone, runValidators } from '../../lib/validate.js';
 import { safeRedirect } from '../../lib/redirect.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
+import { revealGroup } from '../../lib/reveal.js';
 import auth from './Account.module.css';
 import forms from '../../styles/forms.module.css';
 
@@ -44,7 +45,7 @@ export default function Register() {
   };
 
   return (
-    <div className={`container ${auth.authPage} ${auth.authWide}`}>
+    <div ref={revealGroup} className={`container ${auth.authPage} ${auth.authWide}`}>
       <h1 className={auth.authTitle}>Create account</h1>
       <p className={auth.authSub}>Save your details for a faster demo checkout and keep track of demo orders in this browser.</p>
 

@@ -57,7 +57,7 @@ Everything user-specific is a front-end demonstration stored in this browser onl
 
 | Item | Value |
 |---|---|
-| Demo account | `demo@yourbrand.example` / `demo1234` (or press **Use demo account** on the login page) |
+| Demo account | `demo@zalio.example` / `demo1234` (or press **Use demo account** on the login page) |
 | Cart / recently viewed | `kidswear.cart.v1`, `kidswear.recent.v1` |
 | Wishlist | `kidswear.wishlist.v1` |
 | Demo accounts / session | `kidswear.accounts.v1`, `kidswear.session.v1` |

@@ -104,9 +104,14 @@ input { font: inherit; color: inherit; }
 
 :focus-visible { outline: 2px solid var(--color-body); outline-offset: 2px; }
 
+/* Waiting to scroll into view (set and removed by src/lib/reveal.js) */
+[data-reveal='wait'] { opacity: 0; }
+@media print { [data-reveal='wait'] { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;

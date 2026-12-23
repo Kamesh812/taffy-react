@@ -1,5 +1,6 @@
 import { IndianRupee, RotateCcw, Smile, Truck } from 'lucide-react';
 import { trustBadges } from '../../data/content/home.js';
+import { revealGroup } from '../../lib/reveal.js';
 import styles from './TrustBadges.module.css';
 
 const ICONS = { smile: Smile, truck: Truck, refund: IndianRupee, return: RotateCcw };
@@ -8,7 +9,7 @@ const ICONS = { smile: Smile, truck: Truck, refund: IndianRupee, return: RotateC
 export default function TrustBadges() {
   return (
     <section className={styles.section} aria-label="Why shop with us">
-      <ul className={styles.row}>
+      <ul ref={revealGroup} className={styles.row}>
         {trustBadges.map((b) => {
           const Icon = ICONS[b.icon];
           return (

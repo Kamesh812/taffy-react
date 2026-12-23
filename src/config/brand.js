@@ -7,9 +7,9 @@
 
 const brand = {
   /* ── Identity ───────────────────────────────────────────── */
-  name: 'yourbrand', // [PLACEHOLDER] shown in the wordmark logo, written in lower case like the reference
-  displayName: 'YourBrand Kids', // [PLACEHOLDER] used in page titles and the copyright line
-  vendorLabel: 'YourBrand', // [PLACEHOLDER] small line above each product title (the reference shows "Taffykids")
+  name: 'ZALIO', // shown in the wordmark logo, page titles and the copyright line
+  displayName: 'ZALIO Kids', // used in the About, FAQ and policy copy
+  vendorLabel: 'ZALIO', // small line above each product title
   tagline: 'Stylish Kids Wear for Girls & Boys that Makes them Stand Out', // page <title> suffix (reference wording)
 
   /* ── Logo ───────────────────────────────────────────────── */
@@ -18,12 +18,12 @@ const brand = {
   // Measured logo box: 138×46 on desktop/tablet, 123×41 on mobile.
   logo: {
     image: null,
-    alt: 'yourbrand', // [PLACEHOLDER]
+    alt: 'ZALIO',
   },
 
   /* ── Community block (the reference's "TAFFYLAND 🍭" section) ── */
   community: {
-    name: 'YOURBRANDLAND', // [PLACEHOLDER] heading shown as `${name} 🍭`
+    name: 'ZALIOLAND', // heading shown as `${name} 🍭`
     whatsappUrl: '#community-link-placeholder', // [PLACEHOLDER] your WhatsApp community invite link
   },
 
@@ -34,7 +34,7 @@ const brand = {
     officeHours: '10AM – 7PM',
     phone: '+91 00000 00000',
     phoneHours: '10AM – 7PM',
-    email: 'support@yourbrand.example',
+    email: 'support@zalio.example',
   },
 
   /* ── Figures quoted on the homepage ([PLACEHOLDER] replace with your own numbers) ── */

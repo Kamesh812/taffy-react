@@ -17,8 +17,16 @@
   text-align: center;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), opacity var(--dur) var(--ease), translate var(--dur) var(--ease-out), scale var(--dur) var(--ease-pop);
 }
+@media (hover: hover) {
+  .btn { position: relative; }
+  .btn:hover { translate: 0 -2px; }
+  /* Same-size strip below the lift keeps the button under the mouse */
+  .btn::after { content: ''; position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 0; transition: height var(--dur) var(--ease-out); }
+  .btn:hover::after { height: 2px; }
+}
+.btn:active { translate: 0 0; scale: 0.97; }
 .btn:disabled,
 .btn[aria-disabled='true'] {
   opacity: 0.45;

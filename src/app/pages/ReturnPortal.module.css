@@ -67,3 +67,7 @@
   .cardTitle { font-size: 20px; line-height: 27px; }
   .radio { flex: 1 1 100%; }
 }
+
+/* Round icons pop in with the heading and the success message */
+.icon svg, .successIcon svg { animation: iconPop 0.6s var(--ease-pop) 0.25s backwards; }
+@keyframes iconPop { from { opacity: 0; scale: 0.3; } }

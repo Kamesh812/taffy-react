@@ -10,10 +10,11 @@ import Reviews from '../../components/sections/Reviews.jsx';
 import Community from '../../components/sections/Community.jsx';
 import { productsInCollection } from '../../data/products/products.js';
 import { carousels, girls, boys, scrollingText, trending, wardrobe } from '../../data/content/home.js';
+import styles from './Home.module.css';
 
 function CarouselSection({ config }) {
   return (
-    <section className="section" data-section={config.collection}>
+    <section className={`section ${styles.carousel}`} data-section={config.collection}>
       <SectionHeader heading={config.heading} subheading={config.subheading} link={config.link} />
       <ProductCarousel products={productsInCollection(config.collection)} label={config.heading} />
     </section>

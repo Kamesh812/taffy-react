@@ -21,7 +21,9 @@
   height: 38px;
   border-radius: 8px;
   color: var(--color-body);
+  transition: scale var(--dur) var(--ease-pop);
 }
+.btn:active:not(:disabled) { scale: 0.85; }
 .btn:hover:not(:disabled) { background: var(--bg-body-darken); }
 .btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .value { min-width: 20px; text-align: center; font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; }

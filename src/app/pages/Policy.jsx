@@ -3,6 +3,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.jsx';
 import { policies, POLICY_NOTE } from '../../data/content/info.js';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
 import NotFound from './NotFound.jsx';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Policy.module.css';
 
 const ORDER = ['shipping', 'returns', 'privacy', 'terms'];
@@ -19,14 +20,14 @@ export default function Policy({ policyKey }) {
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: policy.title }]} />
 
       <article className={styles.article}>
-        <header className={styles.head}>
+        <header ref={revealGroup} className={styles.head}>
           <h1 className={styles.title}>{policy.title}</h1>
           <p className={styles.intro}>{policy.intro}</p>
         </header>
 
-        <p className={styles.note} role="note">{POLICY_NOTE}</p>
+        <p ref={reveal} className={styles.note} role="note">{POLICY_NOTE}</p>
 
-        <nav className={styles.toc} aria-label="On this page">
+        <nav ref={reveal} className={styles.toc} aria-label="On this page">
           <p className={styles.tocTitle}>On this page</p>
           <ol>
             {policy.sections.map((s, i) => (
@@ -37,7 +38,7 @@ export default function Policy({ policyKey }) {
 
         <div className={styles.body}>
           {policy.sections.map((s, i) => (
-            <section key={s.heading} id={`section-${i}`} className={styles.section}>
+            <section ref={reveal} key={s.heading} id={`section-${i}`} className={styles.section}>
               <h2 className={styles.heading}>{s.heading}</h2>
               {s.paragraphs?.map((p) => <p key={p.slice(0, 32)} className={styles.para}>{p}</p>)}
               {s.list && (
@@ -50,7 +51,7 @@ export default function Policy({ policyKey }) {
           ))}
         </div>
 
-        <footer className={styles.foot}>
+        <footer ref={reveal} className={styles.foot}>
           <p className={styles.otherTitle}>Other policies</p>
           <ul className={styles.other}>
             {ORDER.filter((k) => k !== policyKey).map((k) => (

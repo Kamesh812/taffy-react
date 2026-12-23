@@ -1,5 +1,6 @@
 import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { SORT_OPTIONS } from '../../lib/shop.js';
+import { reveal } from '../../lib/reveal.js';
 import styles from './ShopToolbar.module.css';
 
 /**
@@ -8,7 +9,7 @@ import styles from './ShopToolbar.module.css';
  */
 export default function ShopToolbar({ count, sort, onSort, onOpenFilters, activeFilters = 0, sortOptions = SORT_OPTIONS, countLabel }) {
   return (
-    <div className={styles.bar}>
+    <div ref={reveal} className={styles.bar}>
       {onOpenFilters ? (
         <button type="button" className={styles.filterBtn} onClick={onOpenFilters} aria-haspopup="dialog">
           <SlidersHorizontal size={15} strokeWidth={1.75} aria-hidden />

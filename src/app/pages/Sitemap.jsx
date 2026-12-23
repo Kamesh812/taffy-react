@@ -3,6 +3,7 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.jsx';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { COLLECTIONS } from '../../data/products/collections.js';
 import { policies } from '../../data/content/info.js';
+import { reveal, revealGroup } from '../../lib/reveal.js';
 import styles from './Sitemap.module.css';
 
 const hasMeta = (handle) => Boolean(COLLECTIONS[handle]);
@@ -105,14 +106,14 @@ export default function Sitemap() {
   return (
     <div className={`container ${styles.page}`}>
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Sitemap' }]} />
-      <header className={styles.head}>
+      <header ref={revealGroup} className={styles.head}>
         <h1 className={styles.title}>Sitemap</h1>
         <p className={styles.intro}>Every corner of the store, in one place.</p>
       </header>
 
       <div className={styles.grid}>
         {GROUPS.map((g) => (
-          <section key={g.title} className={styles.group} aria-labelledby={`sitemap-${g.title.replace(/[^a-z]+/gi, '-').toLowerCase()}`}>
+          <section ref={reveal} key={g.title} className={styles.group} aria-labelledby={`sitemap-${g.title.replace(/[^a-z]+/gi, '-').toLowerCase()}`}>
             <h2 id={`sitemap-${g.title.replace(/[^a-z]+/gi, '-').toLowerCase()}`} className={styles.groupTitle}>{g.title}</h2>
             <ul className={styles.links}>
               {g.links.filter(([, to]) => !to.startsWith('/collections/') || hasMeta(to.split('/')[2])).map(([label, to]) => (
