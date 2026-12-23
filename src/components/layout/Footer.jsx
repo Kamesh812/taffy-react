@@ -34,8 +34,12 @@ export default function Footer() {
           <p><Link to="/pages/return" className={styles.u}>Return Or Exchange</Link></p>
           <p>Email: <a href={`mailto:${c.email}`} className={styles.u}>{c.email}</a></p>
         </div>
-        <LinkColumn title="About Us" links={footerMenus.about} />
+        <LinkColumn title="Quick Links" links={footerMenus.about} />
         <LinkColumn title="Help" links={footerMenus.help} />
+      </div>
+      {/* Mobile only (hidden from 768px up); decorative, as the copyright line already names the brand */}
+      <div className={`container ${styles.brand}`} aria-hidden>
+        <div className={styles.brandBox}><span className={styles.brandName}>{brand.name}</span></div>
       </div>
       <div className={`container ${styles.bottom}`}>
         © {brand.copyrightYear} {brand.name}. All rights reserved.
